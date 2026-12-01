@@ -1,0 +1,57 @@
+[
+  {
+    "id": "paso-01",
+    "titulo": "¿Qué es una cola?",
+    "texto": "Hola. Ven, acércate. Una cola aparece cuando llegan estudiantes a pedir un servicio y no hay quién los atienda de inmediato. Entonces esperan… y esa espera es lo que vamos a mirar juntos, con calma."
+  },
+  {
+    "id": "paso-02",
+    "titulo": "Llegadas al azar",
+    "texto": "Fíjate en la entrada. Los estudiantes llegan cuando quieren: a veces varios seguidos, a veces ninguno por un buen rato. Lo único que sabemos es cuántos llegan en promedio cada hora. A eso le decimos lambda."
+  },
+  {
+    "id": "paso-03",
+    "titulo": "La fila y su orden",
+    "texto": "Aquí hay una sola fila… y se respeta. El primero que llega es el primero que pasa. Nadie se cuela. A ese orden, tan sencillo, le decimos fifo."
+  },
+  {
+    "id": "paso-04",
+    "titulo": "El servicio",
+    "texto": "Ahora mira a quien atiende. Atiende a uno a la vez, sin afán. Lo que tarda puede ser siempre igual… o cambiar con cada persona. Y ese detalle, tan pequeño, es lo que distingue a los cuatro modelos."
+  },
+  {
+    "id": "paso-05",
+    "titulo": "Salida y medidas",
+    "texto": "Cuando termina, el estudiante se va. Y nosotros medimos dos cosas: cuánto esperó en la fila… y cuánto tiempo estuvo en total. Con esos dos números sabemos qué tan bien se atiende."
+  },
+  {
+    "id": "paso-06",
+    "titulo": "Ocupación ρ",
+    "texto": "Este número lo dice casi todo. La ocupación compara lo que llega con lo que se puede atender. Por debajo del cien por ciento, hay equilibrio. Pero si llega a cien, o lo pasa… la fila crece, y crece, sin parar."
+  },
+  {
+    "id": "paso-07",
+    "titulo": "M/M/1: la cafetería",
+    "texto": "Empecemos por la cafetería. Llegadas al azar y un solo cajero. Casi todos los pagos son rapiditos… pero de vez en cuando llega uno muy largo, y la fila lo siente. Este es el modelo eme, eme, uno."
+  },
+  {
+    "id": "paso-08",
+    "titulo": "M/M/s: Registro y Control",
+    "texto": "En Registro y Control hay una sola fila y varias ventanillas iguales. El que sigue pasa a la primera que se desocupe. Entre más ventanillas, menos espera. Este es el modelo eme, eme, ese."
+  },
+  {
+    "id": "paso-09",
+    "titulo": "M/D/1: carnetización",
+    "texto": "Aquí atiende una máquina, y la máquina no improvisa: tarda siempre lo mismo. Sin azar en el servicio, la fila promedio es la mitad que en la cafetería, con la misma ocupación. Este es el modelo eme, de, uno."
+  },
+  {
+    "id": "paso-10",
+    "titulo": "M/G/1: Bienestar Universitario",
+    "texto": "En Bienestar, cada consulta es distinta: unas cortas, otras largas. Y mira qué curioso: la espera depende de cuánto dura una consulta en promedio y de cuánto varía… no de la forma exacta. Este es el modelo eme, ge, uno."
+  },
+  {
+    "id": "paso-11",
+    "titulo": "Compara los cuatro",
+    "texto": "Y ahora, lo mejor. Los mismos estudiantes llegan a los cuatro lugares, a las mismas horas. Mira cómo cambia la fila según cuántos atienden… y según qué tan variable es el servicio. Ahora te toca a ti: mueve los controles, y juega."
+  }
+]

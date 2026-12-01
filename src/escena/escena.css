@@ -1,0 +1,29 @@
+.colas-lienzo{display:block;width:100%;height:100%;touch-action:none;outline-offset:-4px}
+.colas-rotulos{position:absolute;inset:0;pointer-events:none;overflow:hidden;color:#222222;font-family:Lato,Arial,"Helvetica Neue",sans-serif;--papel:rgba(255,255,255,.96);--borde:#dedbd2;--tinta:#222222}
+.colas-rotulos[data-tema=oscuro]{--papel:rgba(24,29,26,.96);--borde:#2e3831;--tinta:#eef1ec;color:var(--tinta)}
+.colas-rotulo{position:absolute;left:0;top:0;box-sizing:border-box;white-space:nowrap;will-change:transform;line-height:1.25;text-align:center}
+.colas-titulo{background:var(--papel);border:1px solid var(--borde);border-top:4px solid var(--modelo);box-shadow:0 3px 14px #10253a10;border-radius:10px;padding:7px 15px;min-width:154px}
+.colas-titulo strong{display:block;color:var(--modelo);font-size:24px;font-weight:900;letter-spacing:-.5px}
+.colas-titulo span{display:block;font-size:12px;font-weight:750;color:var(--tinta)}
+.colas-zona{font-size:10px;font-weight:800;letter-spacing:.07em;background:var(--papel);border:1px solid var(--borde);border-radius:5px;padding:4px 6px;color:var(--tinta)}
+.colas-dato{font-size:11px;font-variant-numeric:tabular-nums;background:var(--papel);border:1px solid var(--borde);border-radius:7px;padding:5px 8px;color:var(--tinta);white-space:pre-line}
+.colas-dato b{display:block;font-size:9px;letter-spacing:.04em}
+.colas-estado{font-size:10px;font-weight:750;min-width:96px;background:var(--papel);border:1px solid var(--borde);border-radius:6px;padding:4px 7px;color:var(--tinta)}
+.colas-estado b{display:block;font-size:9px;color:#0B750E;white-space:pre-line}
+.colas-estado[data-estado=ocupado] b{color:#b4560b}
+.colas-compacto{font-size:9px;line-height:1.1;min-width:0;padding:3px 5px}.colas-compacto b{font-size:8px}.colas-compacto[data-estado=libre]{color:#0B750E}
+.colas-rotulos[data-tema=oscuro] .colas-estado b{color:#7fdc6c}
+.colas-rotulos[data-tema=oscuro] .colas-estado[data-estado=ocupado] b{color:#ffbf77}
+.colas-rotulos[data-tema=oscuro] .colas-compacto[data-estado=libre]{color:#7fdc6c}
+.colas-contador{font-size:11px;font-weight:800;background:var(--papel);border:1px solid var(--modelo);color:var(--tinta);border-radius:12px;padding:4px 9px}
+.colas-atenuado{opacity:.24}.colas-elegido{outline:2px solid var(--modelo);outline-offset:2px}
+.colas-nota{font-size:10px;font-weight:600;color:var(--tinta);background:var(--papel);border-radius:5px;padding:3px 7px}
+.colas-comparacion .colas-titulo{min-width:0;padding:5px 9px}.colas-comparacion .colas-titulo strong{font-size:19px}.colas-comparacion .colas-titulo span{font-size:10px}
+.colas-comparacion .colas-zona{font-size:8px;padding:3px 4px;letter-spacing:0}.colas-comparacion .colas-estado{font-size:9px;min-width:0;padding:3px 5px}.colas-comparacion .colas-dato{font-size:9px;padding:3px 5px}.colas-comparacion .colas-nota{display:none}
+@media(max-width:600px){.colas-titulo{min-width:0;padding:5px 10px}.colas-titulo strong{font-size:21px}.colas-titulo span{font-size:11px}.colas-zona{font-size:9px;padding:3px 4px;letter-spacing:0}.colas-estado{font-size:9px;min-width:0;padding:3px 5px}.colas-dato{font-size:10px;padding:4px 5px}.colas-comparacion .colas-titulo strong{font-size:16px}.colas-comparacion .colas-titulo span{font-size:9px}.colas-comparacion .colas-zona{font-size:7px;padding:2px}.colas-comparacion .colas-dato{font-size:8px}.colas-comparacion .colas-estado{font-size:8px}.colas-comparacion .colas-nota{display:none}}
+@media(max-width:600px){.colas-rotulos .colas-compacto{font-size:8px;line-height:1;padding:2px 3px}.colas-rotulos .colas-compacto b{font-size:8px}}
+@media(max-width:600px){.colas-comparacion .colas-dato,.colas-comparacion .colas-nota,.colas-comparacion .colas-zona,.colas-comparacion .colas-contador,.colas-comparacion .colas-titulo span{display:none}.colas-comparacion .colas-titulo{padding:3px 8px;border-top-width:3px;border-radius:6px}.colas-comparacion .colas-estado{font-size:8px;line-height:1.05;padding:2px 3px}.colas-comparacion .colas-estado b{font-size:8px}}
+/* En pantallas estrechas, con un solo modelo, el cartel no se dibuja: tapaba la fila y el
+   modelo ya se lee en la cabecera y en la etiqueta de contexto de la interfaz. */
+@media(max-width:600px){.colas-rotulos:not(.colas-comparacion) .colas-titulo{display:none}}
+@media(max-width:600px){.colas-rotulos .colas-nota{display:none}.colas-rotulos .colas-titulo{min-width:0;padding:4px 8px;border-top-width:3px}.colas-rotulos .colas-titulo strong{font-size:17px;letter-spacing:-.5px}.colas-rotulos .colas-titulo span{font-size:9px}.colas-rotulos .colas-dato{font-size:9px;padding:3px 5px}}

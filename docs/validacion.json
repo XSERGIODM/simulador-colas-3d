@@ -1,0 +1,1951 @@
+{
+  "generadoEn": "2026-11-19T19:12:09.946Z",
+  "comando": "npm run validar",
+  "semillas": [
+    17,
+    2026,
+    9103
+  ],
+  "clientesObjetivoPorSemilla": 300000,
+  "calentamientoLlegadas": 4000,
+  "casos": [
+    {
+      "nombre": "M/M/1; ρ=0.3",
+      "config": {
+        "modelo": "mm1",
+        "lambda": 0.06,
+        "mu": 0.2,
+        "servidores": 1,
+        "servicio": {
+          "tipo": "gamma",
+          "cv": 0.6
+        }
+      },
+      "clientesObjetivoPorSemilla": 300000,
+      "clientesLlegados": 971126,
+      "semillas": [
+        {
+          "semilla": 17,
+          "llegadas": 323210,
+          "atendidos": 323210,
+          "enSistema": 0,
+          "minutosObservados": 5400000,
+          "medidas": {
+            "rho": 0.2994908727135965,
+            "P0": 0.7005091272864036,
+            "Lq": 0.12823117638475043,
+            "L": 0.4277220490983468,
+            "Wq": 2.1424100506718613,
+            "W": 7.146125012007898,
+            "pEspera": 0.29944308653816404
+          }
+        },
+        {
+          "semilla": 2026,
+          "llegadas": 324442,
+          "atendidos": 324443,
+          "enSistema": 0,
+          "minutosObservados": 5400000,
+          "medidas": {
+            "rho": 0.3010162155257534,
+            "P0": 0.6989837844742466,
+            "Lq": 0.12847581049624904,
+            "L": 0.4294920260220024,
+            "Wq": 2.1383463814171555,
+            "W": 7.148426768887731,
+            "pEspera": 0.2999426708009444
+          }
+        },
+        {
+          "semilla": 9103,
+          "llegadas": 323474,
+          "atendidos": 323472,
+          "enSistema": 2,
+          "minutosObservados": 5400000,
+          "medidas": {
+            "rho": 0.29900178392240684,
+            "P0": 0.7009982160775933,
+            "Lq": 0.12809418243924836,
+            "L": 0.4270959663616552,
+            "Wq": 2.138347752180533,
+            "W": 7.129814643985424,
+            "pEspera": 0.3003929230569476
+          }
+        }
+      ],
+      "mediciones": {
+        "rho": {
+          "simulado": 0.2998362907205856,
+          "teorico": 0.3,
+          "errorRelativoPct": 0.05456975980479747
+        },
+        "P0": {
+          "simulado": 0.7001637092794145,
+          "teorico": 0.7,
+          "errorRelativoPct": 0.02338703991636556
+        },
+        "Lq": {
+          "simulado": 0.1282670564400826,
+          "teorico": 0.1285714285714286,
+          "errorRelativoPct": 0.23673387993576753
+        },
+        "L": {
+          "simulado": 0.4281033471606681,
+          "teorico": 0.4285714285714286,
+          "errorRelativoPct": 0.10921899584411439
+        },
+        "Wq": {
+          "simulado": 2.1397013947565164,
+          "teorico": 2.1428571428571432,
+          "errorRelativoPct": 0.14726824469591723
+        },
+        "W": {
+          "simulado": 7.141455474960352,
+          "teorico": 7.142857142857143,
+          "errorRelativoPct": 0.019623350555082908
+        },
+        "pEspera": {
+          "simulado": 0.2999262267986853,
+          "teorico": 0.3,
+          "errorRelativoPct": 0.024591067104895448
+        }
+      }
+    },
+    {
+      "nombre": "M/D/1; ρ=0.3",
+      "config": {
+        "modelo": "md1",
+        "lambda": 0.06,
+        "mu": 0.2,
+        "servidores": 1,
+        "servicio": {
+          "tipo": "constante",
+          "cv": 0
+        }
+      },
+      "clientesObjetivoPorSemilla": 300000,
+      "clientesLlegados": 971126,
+      "semillas": [
+        {
+          "semilla": 17,
+          "llegadas": 323210,
+          "atendidos": 323210,
+          "enSistema": 0,
+          "minutosObservados": 5400000,
+          "medidas": {
+            "rho": 0.29926851851851854,
+            "P0": 0.7007314814814816,
+            "Lq": 0.06416035029795852,
+            "L": 0.36342886881647707,
+            "Wq": 1.0719528839113146,
+            "W": 6.071952883911314,
+            "pEspera": 0.2995173416664088
+          }
+        },
+        {
+          "semilla": 2026,
+          "llegadas": 324442,
+          "atendidos": 324444,
+          "enSistema": 0,
+          "minutosObservados": 5400000,
+          "medidas": {
+            "rho": 0.30041026920207686,
+            "P0": 0.6995897307979233,
+            "Lq": 0.06415014604550218,
+            "L": 0.36456041524757904,
+            "Wq": 1.067709503071852,
+            "W": 6.06770621218189,
+            "pEspera": 0.29927290772184945
+          }
+        },
+        {
+          "semilla": 9103,
+          "llegadas": 323474,
+          "atendidos": 323473,
+          "enSistema": 1,
+          "minutosObservados": 5400000,
+          "medidas": {
+            "rho": 0.2995124820099804,
+            "P0": 0.7004875179900197,
+            "Lq": 0.06441690317938907,
+            "L": 0.36392938518936946,
+            "Wq": 1.075360854871492,
+            "W": 6.075338149680954,
+            "pEspera": 0.3007413269690918
+          }
+        }
+      ],
+      "mediciones": {
+        "rho": {
+          "simulado": 0.2997304232435252,
+          "teorico": 0.3,
+          "errorRelativoPct": 0.08985891882492178
+        },
+        "P0": {
+          "simulado": 0.7002695767564749,
+          "teorico": 0.7,
+          "errorRelativoPct": 0.03851096521071248
+        },
+        "Lq": {
+          "simulado": 0.0642424665076166,
+          "teorico": 0.0642857142857143,
+          "errorRelativoPct": 0.06727432148530121
+        },
+        "L": {
+          "simulado": 0.36397288975114184,
+          "teorico": 0.36428571428571427,
+          "errorRelativoPct": 0.08587340164733406
+        },
+        "Wq": {
+          "simulado": 1.0716744139515528,
+          "teorico": 1.0714285714285716,
+          "errorRelativoPct": 0.02294530214491293
+        },
+        "W": {
+          "simulado": 6.071665748591386,
+          "teorico": 6.071428571428571,
+          "errorRelativoPct": 0.003906447387532306
+        },
+        "pEspera": {
+          "simulado": 0.2998438587857833,
+          "teorico": 0.3,
+          "errorRelativoPct": 0.05204707140556616
+        }
+      }
+    },
+    {
+      "nombre": "M/M/1; ρ=0.5",
+      "config": {
+        "modelo": "mm1",
+        "lambda": 0.1,
+        "mu": 0.2,
+        "servidores": 1,
+        "servicio": {
+          "tipo": "gamma",
+          "cv": 0.6
+        }
+      },
+      "clientesObjetivoPorSemilla": 300000,
+      "clientesLlegados": 971126,
+      "semillas": [
+        {
+          "semilla": 17,
+          "llegadas": 323210,
+          "atendidos": 323208,
+          "enSistema": 2,
+          "minutosObservados": 3240000,
+          "medidas": {
+            "rho": 0.4991499681145147,
+            "P0": 0.5008500318854853,
+            "Lq": 0.49856570975075587,
+            "L": 0.9977156778652705,
+            "Wq": 4.997837669819506,
+            "W": 10.001559128957403,
+            "pEspera": 0.49881964920531296
+          }
+        },
+        {
+          "semilla": 2026,
+          "llegadas": 324442,
+          "atendidos": 324443,
+          "enSistema": 0,
+          "minutosObservados": 3240000,
+          "medidas": {
+            "rho": 0.5016937031181382,
+            "P0": 0.4983062968818618,
+            "Lq": 0.5028233803503429,
+            "L": 1.0045170834684811,
+            "Wq": 5.021383644334307,
+            "W": 10.031455145691343,
+            "pEspera": 0.5019541243118955
+          }
+        },
+        {
+          "semilla": 9103,
+          "llegadas": 323474,
+          "atendidos": 323470,
+          "enSistema": 4,
+          "minutosObservados": 3240000,
+          "medidas": {
+            "rho": 0.4983338244952727,
+            "P0": 0.5016661755047273,
+            "Lq": 0.49585919415640073,
+            "L": 0.9941930186516734,
+            "Wq": 4.966622621841305,
+            "W": 9.958104042879812,
+            "pEspera": 0.5000850153491349
+          }
+        }
+      ],
+      "mediciones": {
+        "rho": {
+          "simulado": 0.4997258319093085,
+          "teorico": 0.5,
+          "errorRelativoPct": 0.05483361813829468
+        },
+        "P0": {
+          "simulado": 0.5002741680906914,
+          "teorico": 0.5,
+          "errorRelativoPct": 0.05483361813827248
+        },
+        "Lq": {
+          "simulado": 0.49908276141916647,
+          "teorico": 0.5,
+          "errorRelativoPct": 0.18344771616670696
+        },
+        "L": {
+          "simulado": 0.998808593328475,
+          "teorico": 1,
+          "errorRelativoPct": 0.11914066715249527
+        },
+        "Wq": {
+          "simulado": 4.995281311998373,
+          "teorico": 5,
+          "errorRelativoPct": 0.09437376003253561
+        },
+        "W": {
+          "simulado": 9.997039439176186,
+          "teorico": 10,
+          "errorRelativoPct": 0.029605608238139073
+        },
+        "pEspera": {
+          "simulado": 0.5002862629554478,
+          "teorico": 0.5,
+          "errorRelativoPct": 0.05725259108955161
+        }
+      }
+    },
+    {
+      "nombre": "M/D/1; ρ=0.5",
+      "config": {
+        "modelo": "md1",
+        "lambda": 0.1,
+        "mu": 0.2,
+        "servidores": 1,
+        "servicio": {
+          "tipo": "constante",
+          "cv": 0
+        }
+      },
+      "clientesObjetivoPorSemilla": 300000,
+      "clientesLlegados": 971126,
+      "semillas": [
+        {
+          "semilla": 17,
+          "llegadas": 323210,
+          "atendidos": 323209,
+          "enSistema": 1,
+          "minutosObservados": 3240000,
+          "medidas": {
+            "rho": 0.49878027443322703,
+            "P0": 0.501219725566773,
+            "Lq": 0.2490359743999056,
+            "L": 0.7478162488331327,
+            "Wq": 2.496446759245364,
+            "W": 7.4964430509410125,
+            "pEspera": 0.49772903066118
+          }
+        },
+        {
+          "semilla": 2026,
+          "llegadas": 324442,
+          "atendidos": 324444,
+          "enSistema": 0,
+          "minutosObservados": 3240000,
+          "medidas": {
+            "rho": 0.5006843432761509,
+            "P0": 0.4993156567238492,
+            "Lq": 0.24942692751175854,
+            "L": 0.7501112707879094,
+            "Wq": 2.490863715764418,
+            "W": 7.490856038434229,
+            "pEspera": 0.4993789355911516
+          }
+        },
+        {
+          "semilla": 9103,
+          "llegadas": 323474,
+          "atendidos": 323471,
+          "enSistema": 3,
+          "minutosObservados": 3240000,
+          "medidas": {
+            "rho": 0.49918433314212207,
+            "P0": 0.5008156668578779,
+            "Lq": 0.2505069009160012,
+            "L": 0.7496912340581233,
+            "Wq": 2.5091156868844,
+            "W": 7.509094154935712,
+            "pEspera": 0.5001514814265222
+          }
+        }
+      ],
+      "mediciones": {
+        "rho": {
+          "simulado": 0.4995496502838333,
+          "teorico": 0.5,
+          "errorRelativoPct": 0.09006994323333961
+        },
+        "P0": {
+          "simulado": 0.5004503497161666,
+          "teorico": 0.5,
+          "errorRelativoPct": 0.09006994323332851
+        },
+        "Lq": {
+          "simulado": 0.24965660094255512,
+          "teorico": 0.25,
+          "errorRelativoPct": 0.13735962297795057
+        },
+        "L": {
+          "simulado": 0.7492062512263885,
+          "teorico": 0.75,
+          "errorRelativoPct": 0.1058331698148655
+        },
+        "Wq": {
+          "simulado": 2.4988087206313936,
+          "teorico": 2.5,
+          "errorRelativoPct": 0.04765117474425651
+        },
+        "W": {
+          "simulado": 7.498797748103652,
+          "teorico": 7.5,
+          "errorRelativoPct": 0.016030025284644957
+        },
+        "pEspera": {
+          "simulado": 0.49908648255961796,
+          "teorico": 0.5,
+          "errorRelativoPct": 0.1827034880764078
+        }
+      }
+    },
+    {
+      "nombre": "M/M/1; ρ=0.8",
+      "config": {
+        "modelo": "mm1",
+        "lambda": 0.16000000000000003,
+        "mu": 0.2,
+        "servidores": 1,
+        "servicio": {
+          "tipo": "gamma",
+          "cv": 0.6
+        }
+      },
+      "clientesObjetivoPorSemilla": 300000,
+      "clientesLlegados": 971126,
+      "semillas": [
+        {
+          "semilla": 17,
+          "llegadas": 323210,
+          "atendidos": 323198,
+          "enSistema": 16,
+          "minutosObservados": 2024999.9999999995,
+          "medidas": {
+            "rho": 0.7986129695480311,
+            "P0": 0.20138703045196893,
+            "Lq": 3.1625737352015078,
+            "L": 3.9611867047493643,
+            "Wq": 19.813047014520848,
+            "W": 24.81655549495358,
+            "pEspera": 0.7977524613394885
+          }
+        },
+        {
+          "semilla": 2026,
+          "llegadas": 324442,
+          "atendidos": 324434,
+          "enSistema": 12,
+          "minutosObservados": 2024999.9999999995,
+          "medidas": {
+            "rho": 0.8026807137047556,
+            "P0": 0.19731928629524448,
+            "Lq": 3.2431720717653425,
+            "L": 4.045852785470198,
+            "Wq": 20.241311078923175,
+            "W": 25.251160698502318,
+            "pEspera": 0.802563849658174
+          }
+        },
+        {
+          "semilla": 9103,
+          "llegadas": 323474,
+          "atendidos": 323469,
+          "enSistema": 7,
+          "minutosObservados": 2024999.9999999995,
+          "medidas": {
+            "rho": 0.7973240906999,
+            "P0": 0.20267590930010002,
+            "Lq": 3.109962474430777,
+            "L": 3.907286565130745,
+            "Wq": 19.469046305880717,
+            "W": 24.460496828441112,
+            "pEspera": 0.7967780529200634
+          }
+        }
+      ],
+      "mediciones": {
+        "rho": {
+          "simulado": 0.7995392579842289,
+          "teorico": 0.8000000000000002,
+          "errorRelativoPct": 0.05759275197141088
+        },
+        "P0": {
+          "simulado": 0.20046074201577113,
+          "teorico": 0.19999999999999984,
+          "errorRelativoPct": 0.23037100788564374
+        },
+        "Lq": {
+          "simulado": 3.171902760465876,
+          "teorico": 3.2000000000000033,
+          "errorRelativoPct": 0.8780387354414823
+        },
+        "L": {
+          "simulado": 3.971442018450102,
+          "teorico": 4.0000000000000036,
+          "errorRelativoPct": 0.7139495387475375
+        },
+        "Wq": {
+          "simulado": 19.841134799774913,
+          "teorico": 20.000000000000018,
+          "errorRelativoPct": 0.794326001125522
+        },
+        "W": {
+          "simulado": 24.84273767396567,
+          "teorico": 25.000000000000018,
+          "errorRelativoPct": 0.6290493041373959
+        },
+        "pEspera": {
+          "simulado": 0.7990314546392421,
+          "teorico": 0.8,
+          "errorRelativoPct": 0.1210681700947458
+        }
+      }
+    },
+    {
+      "nombre": "M/D/1; ρ=0.8",
+      "config": {
+        "modelo": "md1",
+        "lambda": 0.16000000000000003,
+        "mu": 0.2,
+        "servidores": 1,
+        "servicio": {
+          "tipo": "constante",
+          "cv": 0
+        }
+      },
+      "clientesObjetivoPorSemilla": 300000,
+      "clientesLlegados": 971126,
+      "semillas": [
+        {
+          "semilla": 17,
+          "llegadas": 323210,
+          "atendidos": 323211,
+          "enSistema": 1,
+          "minutosObservados": 2024999.9999999995,
+          "medidas": {
+            "rho": 0.7980501128277308,
+            "P0": 0.20194988717226928,
+            "Lq": 1.5730160996004978,
+            "L": 2.371066212428238,
+            "Wq": 9.855415593653012,
+            "W": 14.855469261162844,
+            "pEspera": 0.7980297700263914
+          }
+        },
+        {
+          "semilla": 2026,
+          "llegadas": 324442,
+          "atendidos": 324441,
+          "enSistema": 3,
+          "minutosObservados": 2024999.9999999995,
+          "medidas": {
+            "rho": 0.8010905016121231,
+            "P0": 0.19890949838787694,
+            "Lq": 1.6151833379030882,
+            "L": 2.4162738395151626,
+            "Wq": 10.08110748952684,
+            "W": 15.08104122677383,
+            "pEspera": 0.8013290552057231
+          }
+        },
+        {
+          "semilla": 9103,
+          "llegadas": 323474,
+          "atendidos": 323467,
+          "enSistema": 9,
+          "minutosObservados": 2024999.9999999995,
+          "medidas": {
+            "rho": 0.7986844856898141,
+            "P0": 0.20131551431018596,
+            "Lq": 1.5779203790517748,
+            "L": 2.376604864741567,
+            "Wq": 9.87797591902686,
+            "W": 14.877941703214518,
+            "pEspera": 0.7987955494687248
+          }
+        }
+      ],
+      "mediciones": {
+        "rho": {
+          "simulado": 0.799275033376556,
+          "teorico": 0.8000000000000002,
+          "errorRelativoPct": 0.09062082793051537
+        },
+        "P0": {
+          "simulado": 0.20072496662344408,
+          "teorico": 0.19999999999999984,
+          "errorRelativoPct": 0.3624833117221174
+        },
+        "Lq": {
+          "simulado": 1.5887066055184536,
+          "teorico": 1.6000000000000019,
+          "errorRelativoPct": 0.7058371550967688
+        },
+        "L": {
+          "simulado": 2.3879816388949897,
+          "teorico": 2.4000000000000017,
+          "errorRelativoPct": 0.5007650460421653
+        },
+        "Wq": {
+          "simulado": 9.938166334068903,
+          "teorico": 10.000000000000009,
+          "errorRelativoPct": 0.6183366593110579
+        },
+        "W": {
+          "simulado": 14.93815073038373,
+          "teorico": 15.000000000000009,
+          "errorRelativoPct": 0.4123284641085213
+        },
+        "pEspera": {
+          "simulado": 0.7993847915669464,
+          "teorico": 0.8000000000000002,
+          "errorRelativoPct": 0.0769010541317172
+        }
+      }
+    },
+    {
+      "nombre": "M/M/1; ρ=0.9",
+      "config": {
+        "modelo": "mm1",
+        "lambda": 0.18000000000000002,
+        "mu": 0.2,
+        "servidores": 1,
+        "servicio": {
+          "tipo": "gamma",
+          "cv": 0.6
+        }
+      },
+      "clientesObjetivoPorSemilla": 300000,
+      "clientesLlegados": 971126,
+      "semillas": [
+        {
+          "semilla": 17,
+          "llegadas": 323210,
+          "atendidos": 323169,
+          "enSistema": 46,
+          "minutosObservados": 1799999.9999999998,
+          "medidas": {
+            "rho": 0.8983653065804307,
+            "P0": 0.10163469341956931,
+            "Lq": 7.559250674796583,
+            "L": 8.457615981377327,
+            "Wq": 42.0862528619301,
+            "W": 47.08932370290419,
+            "pEspera": 0.8983008890085373
+          }
+        },
+        {
+          "semilla": 2026,
+          "llegadas": 324442,
+          "atendidos": 324432,
+          "enSistema": 14,
+          "minutosObservados": 1799999.9999999998,
+          "medidas": {
+            "rho": 0.9030071650830234,
+            "P0": 0.09699283491697663,
+            "Lq": 8.029674766409542,
+            "L": 8.93268193149281,
+            "Wq": 44.548214046503745,
+            "W": 49.55803718885871,
+            "pEspera": 0.9029349755881048
+          }
+        },
+        {
+          "semilla": 9103,
+          "llegadas": 323474,
+          "atendidos": 323449,
+          "enSistema": 30,
+          "minutosObservados": 1799999.9999999998,
+          "medidas": {
+            "rho": 0.8969323367871214,
+            "P0": 0.10306766321287866,
+            "Lq": 7.555862633506771,
+            "L": 8.452794970293562,
+            "Wq": 42.044585550285284,
+            "W": 47.03575412747707,
+            "pEspera": 0.8969358384165664
+          }
+        }
+      ],
+      "mediciones": {
+        "rho": {
+          "simulado": 0.8994349361501918,
+          "teorico": 0.9,
+          "errorRelativoPct": 0.06278487220091734
+        },
+        "P0": {
+          "simulado": 0.10056506384980819,
+          "teorico": 0.09999999999999998,
+          "errorRelativoPct": 0.5650638498082146
+        },
+        "Lq": {
+          "simulado": 7.714929358237632,
+          "teorico": 8.100000000000003,
+          "errorRelativoPct": 4.753958540276184
+        },
+        "L": {
+          "simulado": 8.614364294387899,
+          "teorico": 9.000000000000004,
+          "errorRelativoPct": 4.284841173467826
+        },
+        "Wq": {
+          "simulado": 42.89301748623971,
+          "teorico": 45.000000000000014,
+          "errorRelativoPct": 4.682183363911793
+        },
+        "W": {
+          "simulado": 47.894371673079995,
+          "teorico": 50.000000000000014,
+          "errorRelativoPct": 4.211256653840038
+        },
+        "pEspera": {
+          "simulado": 0.8993905676710695,
+          "teorico": 0.9,
+          "errorRelativoPct": 0.06771470321450165
+        }
+      }
+    },
+    {
+      "nombre": "M/D/1; ρ=0.9",
+      "config": {
+        "modelo": "md1",
+        "lambda": 0.18000000000000002,
+        "mu": 0.2,
+        "servidores": 1,
+        "servicio": {
+          "tipo": "constante",
+          "cv": 0
+        }
+      },
+      "clientesObjetivoPorSemilla": 300000,
+      "clientesLlegados": 971126,
+      "semillas": [
+        {
+          "semilla": 17,
+          "llegadas": 323210,
+          "atendidos": 323207,
+          "enSistema": 8,
+          "minutosObservados": 1799999.9999999998,
+          "medidas": {
+            "rho": 0.8977961062537116,
+            "P0": 0.10220389374628833,
+            "Lq": 3.9082399039766815,
+            "L": 4.806036010230449,
+            "Wq": 21.76548252139128,
+            "W": 26.765398013240937,
+            "pEspera": 0.8973877422209297
+          }
+        },
+        {
+          "semilla": 2026,
+          "llegadas": 324442,
+          "atendidos": 324438,
+          "enSistema": 8,
+          "minutosObservados": 1799999.9999999998,
+          "medidas": {
+            "rho": 0.9012179488327827,
+            "P0": 0.09878205116721735,
+            "Lq": 4.109740812877871,
+            "L": 5.010958761710741,
+            "Wq": 22.800549282092,
+            "W": 27.80042280937274,
+            "pEspera": 0.9010658430886641
+          }
+        },
+        {
+          "semilla": 9103,
+          "llegadas": 323474,
+          "atendidos": 323464,
+          "enSistema": 14,
+          "minutosObservados": 1799999.9999999998,
+          "medidas": {
+            "rho": 0.8985118049547205,
+            "P0": 0.10148819504527948,
+            "Lq": 3.9737024129129415,
+            "L": 4.872214217867608,
+            "Wq": 22.11212411701642,
+            "W": 27.112088723504854,
+            "pEspera": 0.8986595107956372
+          }
+        }
+      ],
+      "mediciones": {
+        "rho": {
+          "simulado": 0.8991752866804049,
+          "teorico": 0.9,
+          "errorRelativoPct": 0.09163481328834501
+        },
+        "P0": {
+          "simulado": 0.10082471331959504,
+          "teorico": 0.09999999999999998,
+          "errorRelativoPct": 0.8247133195950637
+        },
+        "Lq": {
+          "simulado": 3.997227709922498,
+          "teorico": 4.050000000000002,
+          "errorRelativoPct": 1.303019508086503
+        },
+        "L": {
+          "simulado": 4.896402996602933,
+          "teorico": 4.950000000000002,
+          "errorRelativoPct": 1.0827677453953366
+        },
+        "Wq": {
+          "simulado": 22.226051973499903,
+          "teorico": 22.500000000000007,
+          "errorRelativoPct": 1.2175467844449073
+        },
+        "W": {
+          "simulado": 27.225969848706175,
+          "teorico": 27.500000000000007,
+          "errorRelativoPct": 0.9964732774321173
+        },
+        "pEspera": {
+          "simulado": 0.8990376987017438,
+          "teorico": 0.9,
+          "errorRelativoPct": 0.10692236647291686
+        }
+      }
+    },
+    {
+      "nombre": "M/M/s; s=2; ρ=0.72",
+      "config": {
+        "modelo": "mms",
+        "lambda": 0.288,
+        "mu": 0.2,
+        "servidores": 2,
+        "servicio": {
+          "tipo": "gamma",
+          "cv": 0.6
+        }
+      },
+      "clientesObjetivoPorSemilla": 300000,
+      "clientesLlegados": 971126,
+      "semillas": [
+        {
+          "semilla": 17,
+          "llegadas": 323210,
+          "atendidos": 323209,
+          "enSistema": 4,
+          "minutosObservados": 1125000,
+          "medidas": {
+            "rho": 0.7187727668432244,
+            "P0": 0.16305278177852692,
+            "Lq": 1.5307307885437085,
+            "L": 2.9682763222301563,
+            "Wq": 5.328065463520494,
+            "W": 10.33175961177232,
+            "pEspera": 0.6006237450071007
+          }
+        },
+        {
+          "semilla": 2026,
+          "llegadas": 324442,
+          "atendidos": 324436,
+          "enSistema": 10,
+          "minutosObservados": 1125000,
+          "medidas": {
+            "rho": 0.7224189683666542,
+            "P0": 0.16134614580100337,
+            "Lq": 1.5700539500528292,
+            "L": 3.014891886786047,
+            "Wq": 5.443794879357097,
+            "W": 10.453639207997796,
+            "pEspera": 0.6058606319890518
+          }
+        },
+        {
+          "semilla": 9103,
+          "llegadas": 323474,
+          "atendidos": 323468,
+          "enSistema": 7,
+          "minutosObservados": 1125000,
+          "medidas": {
+            "rho": 0.7175924874101363,
+            "P0": 0.16405876834155445,
+            "Lq": 1.5159934017086023,
+            "L": 2.9511783765289112,
+            "Wq": 5.27245238568118,
+            "W": 10.263896802969699,
+            "pEspera": 0.5997081636880196
+          }
+        }
+      ],
+      "mediciones": {
+        "rho": {
+          "simulado": 0.7195947408733382,
+          "teorico": 0.7199999999999999,
+          "errorRelativoPct": 0.05628598981412117
+        },
+        "P0": {
+          "simulado": 0.16281923197369488,
+          "teorico": 0.1627906976744187,
+          "errorRelativoPct": 0.017528212412512956
+        },
+        "Lq": {
+          "simulado": 1.53892604676838,
+          "teorico": 1.5500332225913604,
+          "errorRelativoPct": 0.7165766295261267
+        },
+        "L": {
+          "simulado": 2.9781155285150382,
+          "teorico": 2.9900332225913604,
+          "errorRelativoPct": 0.398580657441441
+        },
+        "Wq": {
+          "simulado": 5.348104242852924,
+          "teorico": 5.382059800664447,
+          "errorRelativoPct": 0.6309026482264452
+        },
+        "W": {
+          "simulado": 10.349765207579937,
+          "teorico": 10.382059800664447,
+          "errorRelativoPct": 0.31106152058999825
+        },
+        "pEspera": {
+          "simulado": 0.6020641802280574,
+          "teorico": 0.6027906976744184,
+          "errorRelativoPct": 0.12052565661081173
+        }
+      }
+    },
+    {
+      "nombre": "M/M/s; s=3; ρ=0.72",
+      "config": {
+        "modelo": "mms",
+        "lambda": 0.43199999999999994,
+        "mu": 0.2,
+        "servidores": 3,
+        "servicio": {
+          "tipo": "gamma",
+          "cv": 0.6
+        }
+      },
+      "clientesObjetivoPorSemilla": 300000,
+      "clientesLlegados": 971126,
+      "semillas": [
+        {
+          "semilla": 17,
+          "llegadas": 323210,
+          "atendidos": 323206,
+          "enSistema": 8,
+          "minutosObservados": 750000.0000000001,
+          "medidas": {
+            "rho": 0.7187753110926588,
+            "P0": 0.08691044001884886,
+            "Lq": 1.3252088333980077,
+            "L": 3.4815347666759546,
+            "Wq": 3.0750687432702324,
+            "W": 8.078743334731046,
+            "pEspera": 0.5198944326528592
+          }
+        },
+        {
+          "semilla": 2026,
+          "llegadas": 324442,
+          "atendidos": 324437,
+          "enSistema": 10,
+          "minutosObservados": 750000.0000000001,
+          "medidas": {
+            "rho": 0.7224211669983399,
+            "P0": 0.08634392037968226,
+            "Lq": 1.3612858833851917,
+            "L": 3.528549384380241,
+            "Wq": 3.1466484536242194,
+            "W": 8.156518123200748,
+            "pEspera": 0.5253161630763445
+          }
+        },
+        {
+          "semilla": 9103,
+          "llegadas": 323474,
+          "atendidos": 323469,
+          "enSistema": 8,
+          "minutosObservados": 750000.0000000001,
+          "medidas": {
+            "rho": 0.7175916824939675,
+            "P0": 0.08748949913501783,
+            "Lq": 1.3122919209423973,
+            "L": 3.4650669684243005,
+            "Wq": 3.042662995798231,
+            "W": 8.034107420650365,
+            "pEspera": 0.5179970878198529
+          }
+        }
+      ],
+      "mediciones": {
+        "rho": {
+          "simulado": 0.719596053528322,
+          "teorico": 0.7199999999999999,
+          "errorRelativoPct": 0.05610367662192388
+        },
+        "P0": {
+          "simulado": 0.08691461984451632,
+          "teorico": 0.08702138239681756,
+          "errorRelativoPct": 0.12268542438731375
+        },
+        "Lq": {
+          "simulado": 1.3329288792418656,
+          "teorico": 1.3423087305533838,
+          "errorRelativoPct": 0.6987849440308141
+        },
+        "L": {
+          "simulado": 3.4917170398268325,
+          "teorico": 3.5023087305533833,
+          "errorRelativoPct": 0.3024202473685785
+        },
+        "Wq": {
+          "simulado": 3.0881267308975606,
+          "teorico": 3.107196135540241,
+          "errorRelativoPct": 0.6137174420553501
+        },
+        "W": {
+          "simulado": 8.089789626194053,
+          "teorico": 8.10719613554024,
+          "errorRelativoPct": 0.21470443116432367
+        },
+        "pEspera": {
+          "simulado": 0.5210692278496856,
+          "teorico": 0.5220089507707607,
+          "errorRelativoPct": 0.1800204612751582
+        }
+      }
+    },
+    {
+      "nombre": "M/M/s; s=5; ρ=0.72",
+      "config": {
+        "modelo": "mms",
+        "lambda": 0.72,
+        "mu": 0.2,
+        "servidores": 5,
+        "servicio": {
+          "tipo": "gamma",
+          "cv": 0.6
+        }
+      },
+      "clientesObjetivoPorSemilla": 300000,
+      "clientesLlegados": 971126,
+      "semillas": [
+        {
+          "semilla": 17,
+          "llegadas": 323210,
+          "atendidos": 323207,
+          "enSistema": 9,
+          "minutosObservados": 450000,
+          "medidas": {
+            "rho": 0.7187760779150938,
+            "P0": 0.0228920212279939,
+            "Lq": 1.0464351787582296,
+            "L": 4.6403155683337,
+            "Wq": 1.4569257758341607,
+            "W": 6.460583765733415,
+            "pEspera": 0.40968481499472476
+          }
+        },
+        {
+          "semilla": 2026,
+          "llegadas": 324442,
+          "atendidos": 324437,
+          "enSistema": 11,
+          "minutosObservados": 450000,
+          "medidas": {
+            "rho": 0.7224211712436551,
+            "P0": 0.022419249460031425,
+            "Lq": 1.0692654908453718,
+            "L": 4.681371347063637,
+            "Wq": 1.4829817498844342,
+            "W": 6.492901842392582,
+            "pEspera": 0.4141574481332277
+          }
+        },
+        {
+          "semilla": 9103,
+          "llegadas": 323474,
+          "atendidos": 323468,
+          "enSistema": 11,
+          "minutosObservados": 450000,
+          "medidas": {
+            "rho": 0.7175928774805985,
+            "P0": 0.02285046624406696,
+            "Lq": 1.0246687724984662,
+            "L": 4.612633159901375,
+            "Wq": 1.4254600879591521,
+            "W": 6.416943999859127,
+            "pEspera": 0.4067233853116846
+          }
+        }
+      ],
+      "mediciones": {
+        "rho": {
+          "simulado": 0.7195967088797826,
+          "teorico": 0.72,
+          "errorRelativoPct": 0.0560126555857527
+        },
+        "P0": {
+          "simulado": 0.022720578977364098,
+          "teorico": 0.022804868513643835,
+          "errorRelativoPct": 0.36961202485911254
+        },
+        "Lq": {
+          "simulado": 1.0467898140340226,
+          "teorico": 1.055298362145035,
+          "errorRelativoPct": 0.8062694320606691
+        },
+        "L": {
+          "simulado": 4.644773358432904,
+          "teorico": 4.655298362145035,
+          "errorRelativoPct": 0.22608655543361889
+        },
+        "Wq": {
+          "simulado": 1.4551225378925823,
+          "teorico": 1.4656921696458818,
+          "errorRelativoPct": 0.7211358545944321
+        },
+        "W": {
+          "simulado": 6.456809869328374,
+          "teorico": 6.465692169645882,
+          "errorRelativoPct": 0.13737586146162073
+        },
+        "pEspera": {
+          "simulado": 0.410188549479879,
+          "teorico": 0.410393807500847,
+          "errorRelativoPct": 0.05001489233425323
+        }
+      }
+    },
+    {
+      "nombre": "M/G/1; gamma; cv=0.3; ρ=0.62",
+      "config": {
+        "modelo": "mg1",
+        "lambda": 0.124,
+        "mu": 0.2,
+        "servidores": 1,
+        "servicio": {
+          "tipo": "gamma",
+          "cv": 0.3
+        }
+      },
+      "clientesObjetivoPorSemilla": 300000,
+      "clientesLlegados": 971126,
+      "semillas": [
+        {
+          "semilla": 17,
+          "llegadas": 323210,
+          "atendidos": 323210,
+          "enSistema": 0,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.6183517537065857,
+            "P0": 0.3816482462934142,
+            "Lq": 0.545616803094469,
+            "L": 1.1639685568010678,
+            "Wq": 4.410890457782066,
+            "W": 9.409786816010548,
+            "pEspera": 0.6181213452554067
+          }
+        },
+        {
+          "semilla": 2026,
+          "llegadas": 324442,
+          "atendidos": 324444,
+          "enSistema": 0,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.6205204971430441,
+            "P0": 0.3794795028569558,
+            "Lq": 0.5505875726285442,
+            "L": 1.1711080697715954,
+            "Wq": 4.434159732397302,
+            "W": 9.431502183887305,
+            "pEspera": 0.6198438554692196
+          }
+        },
+        {
+          "semilla": 9103,
+          "llegadas": 323474,
+          "atendidos": 323470,
+          "enSistema": 5,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.6188618525394954,
+            "P0": 0.38113814746050456,
+            "Lq": 0.5489181335924689,
+            "L": 1.1677799861319578,
+            "Wq": 4.43391890347703,
+            "W": 9.432903848512002,
+            "pEspera": 0.6201657031563979
+          }
+        }
+      ],
+      "mediciones": {
+        "rho": {
+          "simulado": 0.6192447011297083,
+          "teorico": 0.62,
+          "errorRelativoPct": 0.12182239843414314
+        },
+        "P0": {
+          "simulado": 0.3807552988702915,
+          "teorico": 0.38,
+          "errorRelativoPct": 0.19876286060303178
+        },
+        "Lq": {
+          "simulado": 0.5483741697718274,
+          "teorico": 0.5513105263157895,
+          "errorRelativoPct": 0.5326139088227988
+        },
+        "L": {
+          "simulado": 1.1676188709015403,
+          "teorico": 1.1713105263157895,
+          "errorRelativoPct": 0.31517307591018123
+        },
+        "Wq": {
+          "simulado": 4.426323031218799,
+          "teorico": 4.446052631578947,
+          "errorRelativoPct": 0.4437554387011717
+        },
+        "W": {
+          "simulado": 9.424730949469952,
+          "teorico": 9.446052631578947,
+          "errorRelativoPct": 0.22572055164837065
+        },
+        "pEspera": {
+          "simulado": 0.6193769679603414,
+          "teorico": 0.62,
+          "errorRelativoPct": 0.10048903865461825
+        }
+      }
+    },
+    {
+      "nombre": "M/G/1; gamma; cv=0.9; ρ=0.62",
+      "config": {
+        "modelo": "mg1",
+        "lambda": 0.124,
+        "mu": 0.2,
+        "servidores": 1,
+        "servicio": {
+          "tipo": "gamma",
+          "cv": 0.9
+        }
+      },
+      "clientesObjetivoPorSemilla": 300000,
+      "clientesLlegados": 971126,
+      "semillas": [
+        {
+          "semilla": 17,
+          "llegadas": 323210,
+          "atendidos": 323209,
+          "enSistema": 1,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.6186530394243324,
+            "P0": 0.38134696057566764,
+            "Lq": 0.88969566648326,
+            "L": 1.5083487059075928,
+            "Wq": 7.192502326475454,
+            "W": 12.19385514699101,
+            "pEspera": 0.6181275331827605
+          }
+        },
+        {
+          "semilla": 2026,
+          "llegadas": 324442,
+          "atendidos": 324438,
+          "enSistema": 5,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.6214546921879865,
+            "P0": 0.3785453078120135,
+            "Lq": 0.9198705435921631,
+            "L": 1.5413252357801372,
+            "Wq": 7.407979547702738,
+            "W": 12.412799200410419,
+            "pEspera": 0.6213698765249447
+          }
+        },
+        {
+          "semilla": 9103,
+          "llegadas": 323474,
+          "atendidos": 323470,
+          "enSistema": 7,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.6178367500069267,
+            "P0": 0.3821632499930733,
+            "Lq": 0.897375589407761,
+            "L": 1.515212339414698,
+            "Wq": 7.24866325983986,
+            "W": 12.23940327354592,
+            "pEspera": 0.619225894209664
+          }
+        }
+      ],
+      "mediciones": {
+        "rho": {
+          "simulado": 0.6193148272064152,
+          "teorico": 0.62,
+          "errorRelativoPct": 0.11051174090077752
+        },
+        "P0": {
+          "simulado": 0.38068517279358477,
+          "teorico": 0.38,
+          "errorRelativoPct": 0.18030862989072768
+        },
+        "Lq": {
+          "simulado": 0.9023139331610613,
+          "teorico": 0.9154789473684211,
+          "errorRelativoPct": 1.4380466361572868
+        },
+        "L": {
+          "simulado": 1.521628760367476,
+          "teorico": 1.535478947368421,
+          "errorRelativoPct": 0.902010869291435
+        },
+        "Wq": {
+          "simulado": 7.283048378006018,
+          "teorico": 7.382894736842105,
+          "errorRelativoPct": 1.3524012246556125
+        },
+        "W": {
+          "simulado": 12.282019206982449,
+          "teorico": 12.382894736842104,
+          "errorRelativoPct": 0.8146360927992549
+        },
+        "pEspera": {
+          "simulado": 0.6195744346391231,
+          "teorico": 0.62,
+          "errorRelativoPct": 0.06863957433498397
+        }
+      }
+    },
+    {
+      "nombre": "M/G/1; uniforme; cv=0.3; ρ=0.62",
+      "config": {
+        "modelo": "mg1",
+        "lambda": 0.124,
+        "mu": 0.2,
+        "servidores": 1,
+        "servicio": {
+          "tipo": "uniforme",
+          "cv": 0.3
+        }
+      },
+      "clientesObjetivoPorSemilla": 300000,
+      "clientesLlegados": 971126,
+      "semillas": [
+        {
+          "semilla": 17,
+          "llegadas": 323210,
+          "atendidos": 323208,
+          "enSistema": 2,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.6184303662146869,
+            "P0": 0.38156963378531306,
+            "Lq": 0.5463641145174442,
+            "L": 1.1647944807321338,
+            "Wq": 4.416928631889528,
+            "W": 9.416484930707847,
+            "pEspera": 0.6178571760068562
+          }
+        },
+        {
+          "semilla": 2026,
+          "llegadas": 324442,
+          "atendidos": 324444,
+          "enSistema": 0,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.6213515825011087,
+            "P0": 0.37864841749889133,
+            "Lq": 0.5569865253208031,
+            "L": 1.178338107821915,
+            "Wq": 4.485693727987856,
+            "W": 9.489729149848797,
+            "pEspera": 0.6214342735087519
+          }
+        },
+        {
+          "semilla": 9103,
+          "llegadas": 323474,
+          "atendidos": 323468,
+          "enSistema": 6,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.6190055083476848,
+            "P0": 0.3809944916523152,
+            "Lq": 0.5504025994389733,
+            "L": 1.1694081077866587,
+            "Wq": 4.445890249810514,
+            "W": 9.446037483099637,
+            "pEspera": 0.6205385987528944
+          }
+        }
+      ],
+      "mediciones": {
+        "rho": {
+          "simulado": 0.6195958190211601,
+          "teorico": 0.62,
+          "errorRelativoPct": 0.06519048045804424
+        },
+        "P0": {
+          "simulado": 0.3804041809788399,
+          "teorico": 0.38,
+          "errorRelativoPct": 0.10636341548417744
+        },
+        "Lq": {
+          "simulado": 0.5512510797590734,
+          "teorico": 0.5513105263157895,
+          "errorRelativoPct": 0.010782771936777753
+        },
+        "L": {
+          "simulado": 1.1708468987802358,
+          "teorico": 1.1713105263157895,
+          "errorRelativoPct": 0.039581949033780636
+        },
+        "Wq": {
+          "simulado": 4.449504203229299,
+          "teorico": 4.446052631578947,
+          "errorRelativoPct": 0.07763227150836188
+        },
+        "W": {
+          "simulado": 9.45075052121876,
+          "teorico": 9.446052631578947,
+          "errorRelativoPct": 0.04973389227270679
+        },
+        "pEspera": {
+          "simulado": 0.6199433494228341,
+          "teorico": 0.62,
+          "errorRelativoPct": 0.009137189865461626
+        }
+      }
+    },
+    {
+      "nombre": "M/G/1; uniforme; cv=0.55; ρ=0.62",
+      "config": {
+        "modelo": "mg1",
+        "lambda": 0.124,
+        "mu": 0.2,
+        "servidores": 1,
+        "servicio": {
+          "tipo": "uniforme",
+          "cv": 0.55
+        }
+      },
+      "clientesObjetivoPorSemilla": 300000,
+      "clientesLlegados": 971126,
+      "semillas": [
+        {
+          "semilla": 17,
+          "llegadas": 323210,
+          "atendidos": 323208,
+          "enSistema": 2,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.6183832204769768,
+            "P0": 0.38161677952302314,
+            "Lq": 0.6543904607716671,
+            "L": 1.2727736812486543,
+            "Wq": 5.290240911559165,
+            "W": 10.289418773155086,
+            "pEspera": 0.6183150840477833
+          }
+        },
+        {
+          "semilla": 2026,
+          "llegadas": 324442,
+          "atendidos": 324442,
+          "enSistema": 1,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.621768925945663,
+            "P0": 0.378231074054337,
+            "Lq": 0.6679910121570157,
+            "L": 1.289759938102675,
+            "Wq": 5.379685338133728,
+            "W": 10.387076867655255,
+            "pEspera": 0.6216673550280173
+          }
+        },
+        {
+          "semilla": 9103,
+          "llegadas": 323474,
+          "atendidos": 323468,
+          "enSistema": 6,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.6190234954330067,
+            "P0": 0.3809765045669933,
+            "Lq": 0.6579664189804841,
+            "L": 1.2769899144134846,
+            "Wq": 5.314764395586698,
+            "W": 10.315059610708216,
+            "pEspera": 0.6208261069839768
+          }
+        }
+      ],
+      "mediciones": {
+        "rho": {
+          "simulado": 0.6197252139518822,
+          "teorico": 0.62,
+          "errorRelativoPct": 0.04432033034158297
+        },
+        "P0": {
+          "simulado": 0.38027478604811776,
+          "teorico": 0.38,
+          "errorRelativoPct": 0.07231211792572602
+        },
+        "Lq": {
+          "simulado": 0.6601159639697224,
+          "teorico": 0.6587907894736843,
+          "errorRelativoPct": 0.20115255361975865
+        },
+        "L": {
+          "simulado": 1.2798411779216048,
+          "teorico": 1.2787907894736843,
+          "errorRelativoPct": 0.08213919403914406
+        },
+        "Wq": {
+          "simulado": 5.328230215093197,
+          "teorico": 5.312828947368422,
+          "errorRelativoPct": 0.2898882662579245
+        },
+        "W": {
+          "simulado": 10.330518417172852,
+          "teorico": 10.312828947368422,
+          "errorRelativoPct": 0.17152878123654589
+        },
+        "pEspera": {
+          "simulado": 0.6202695153532591,
+          "teorico": 0.62,
+          "errorRelativoPct": 0.04347021826760357
+        }
+      }
+    },
+    {
+      "nombre": "M/G/1; lognormal; cv=0.3; ρ=0.62",
+      "config": {
+        "modelo": "mg1",
+        "lambda": 0.124,
+        "mu": 0.2,
+        "servidores": 1,
+        "servicio": {
+          "tipo": "lognormal",
+          "cv": 0.3
+        }
+      },
+      "clientesObjetivoPorSemilla": 300000,
+      "clientesLlegados": 971126,
+      "semillas": [
+        {
+          "semilla": 17,
+          "llegadas": 323210,
+          "atendidos": 323209,
+          "enSistema": 1,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.6185849478448378,
+            "P0": 0.3814150521551622,
+            "Lq": 0.5470084226773445,
+            "L": 1.1655933705221795,
+            "Wq": 4.422140627322584,
+            "W": 9.422934406879,
+            "pEspera": 0.6187061043903345
+          }
+        },
+        {
+          "semilla": 2026,
+          "llegadas": 324442,
+          "atendidos": 324444,
+          "enSistema": 0,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.6209782608338127,
+            "P0": 0.37902173916618725,
+            "Lq": 0.5527180196696495,
+            "L": 1.173696280503461,
+            "Wq": 4.45131729765873,
+            "W": 9.452346286938615,
+            "pEspera": 0.6202291311570908
+          }
+        },
+        {
+          "semilla": 9103,
+          "llegadas": 323474,
+          "atendidos": 323467,
+          "enSistema": 7,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.6184581027645656,
+            "P0": 0.3815418972354344,
+            "Lq": 0.5492218803189657,
+            "L": 1.1676799830835332,
+            "Wq": 4.436309799523239,
+            "W": 9.432030509272717,
+            "pEspera": 0.6189329392706543
+          }
+        }
+      ],
+      "mediciones": {
+        "rho": {
+          "simulado": 0.6193404371477387,
+          "teorico": 0.62,
+          "errorRelativoPct": 0.10638110520343863
+        },
+        "P0": {
+          "simulado": 0.3806595628522613,
+          "teorico": 0.38,
+          "errorRelativoPct": 0.17356917164771565
+        },
+        "Lq": {
+          "simulado": 0.5496494408886533,
+          "teorico": 0.5513105263157895,
+          "errorRelativoPct": 0.30129760776319736
+        },
+        "L": {
+          "simulado": 1.1689898780363912,
+          "teorico": 1.1713105263157895,
+          "errorRelativoPct": 0.19812408641947166
+        },
+        "Wq": {
+          "simulado": 4.436589241501518,
+          "teorico": 4.446052631578947,
+          "errorRelativoPct": 0.21284925891820738
+        },
+        "W": {
+          "simulado": 9.43577040103011,
+          "teorico": 9.446052631578947,
+          "errorRelativoPct": 0.1088521412051281
+        },
+        "pEspera": {
+          "simulado": 0.6192893916060265,
+          "teorico": 0.62,
+          "errorRelativoPct": 0.11461425709250353
+        }
+      }
+    },
+    {
+      "nombre": "M/G/1; lognormal; cv=0.9; ρ=0.62",
+      "config": {
+        "modelo": "mg1",
+        "lambda": 0.124,
+        "mu": 0.2,
+        "servidores": 1,
+        "servicio": {
+          "tipo": "lognormal",
+          "cv": 0.9
+        }
+      },
+      "clientesObjetivoPorSemilla": 300000,
+      "clientesLlegados": 971126,
+      "semillas": [
+        {
+          "semilla": 17,
+          "llegadas": 323210,
+          "atendidos": 323210,
+          "enSistema": 0,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.6187704388328237,
+            "P0": 0.3812295611671764,
+            "Lq": 0.912223106527051,
+            "L": 1.5309935453598593,
+            "Wq": 7.374619280652559,
+            "W": 12.376900384764381,
+            "pEspera": 0.6193094273073234
+          }
+        },
+        {
+          "semilla": 2026,
+          "llegadas": 324442,
+          "atendidos": 324443,
+          "enSistema": 0,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.6214033460627332,
+            "P0": 0.3785966539372668,
+            "Lq": 0.912739970771084,
+            "L": 1.5341433168337941,
+            "Wq": 7.350778302285929,
+            "W": 12.355230542352999,
+            "pEspera": 0.6205885797769709
+          }
+        },
+        {
+          "semilla": 9103,
+          "llegadas": 323474,
+          "atendidos": 323466,
+          "enSistema": 8,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.6167989294590407,
+            "P0": 0.38320107054095925,
+            "Lq": 0.891303120239248,
+            "L": 1.5081020496983086,
+            "Wq": 7.199512210762785,
+            "W": 12.181814525246429,
+            "pEspera": 0.6169130081275679
+          }
+        }
+      ],
+      "mediciones": {
+        "rho": {
+          "simulado": 0.6189909047848658,
+          "teorico": 0.62,
+          "errorRelativoPct": 0.1627572927635723
+        },
+        "P0": {
+          "simulado": 0.38100909521513415,
+          "teorico": 0.38,
+          "errorRelativoPct": 0.26555137240372323
+        },
+        "Lq": {
+          "simulado": 0.9054220658457943,
+          "teorico": 0.9154789473684211,
+          "errorRelativoPct": 1.0985377164090582
+        },
+        "L": {
+          "simulado": 1.524412970630654,
+          "teorico": 1.535478947368421,
+          "errorRelativoPct": 0.7206856698838108
+        },
+        "Wq": {
+          "simulado": 7.308303264567091,
+          "teorico": 7.382894736842105,
+          "errorRelativoPct": 1.0103282646410683
+        },
+        "W": {
+          "simulado": 12.304648484121271,
+          "teorico": 12.382894736842104,
+          "errorRelativoPct": 0.6318898317695557
+        },
+        "pEspera": {
+          "simulado": 0.6189370050706207,
+          "teorico": 0.62,
+          "errorRelativoPct": 0.17145079506118308
+        }
+      }
+    },
+    {
+      "nombre": "M/G/1; bimodal; cv=0.3; ρ=0.62",
+      "config": {
+        "modelo": "mg1",
+        "lambda": 0.124,
+        "mu": 0.2,
+        "servidores": 1,
+        "servicio": {
+          "tipo": "bimodal",
+          "cv": 0.3
+        }
+      },
+      "clientesObjetivoPorSemilla": 300000,
+      "clientesLlegados": 971126,
+      "semillas": [
+        {
+          "semilla": 17,
+          "llegadas": 323210,
+          "atendidos": 323208,
+          "enSistema": 2,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.6185779318406744,
+            "P0": 0.38142206815932556,
+            "Lq": 0.5438623143633269,
+            "L": 1.162440246204001,
+            "Wq": 4.3967034472782816,
+            "W": 9.397452645019165,
+            "pEspera": 0.617318824661442
+          }
+        },
+        {
+          "semilla": 2026,
+          "llegadas": 324442,
+          "atendidos": 324444,
+          "enSistema": 0,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.6214432414242991,
+            "P0": 0.378556758575701,
+            "Lq": 0.5574302348650849,
+            "L": 1.1788734762893947,
+            "Wq": 4.4892671448887445,
+            "W": 9.494040729029042,
+            "pEspera": 0.6213818760152015
+          }
+        },
+        {
+          "semilla": 9103,
+          "llegadas": 323474,
+          "atendidos": 323468,
+          "enSistema": 6,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.61915351832738,
+            "P0": 0.38084648167262003,
+            "Lq": 0.5496982358171175,
+            "L": 1.1688517541444774,
+            "Wq": 4.440200573273697,
+            "W": 9.441543380974109,
+            "pEspera": 0.6205015009166257
+          }
+        }
+      ],
+      "mediciones": {
+        "rho": {
+          "simulado": 0.6197248971974512,
+          "teorico": 0.62,
+          "errorRelativoPct": 0.04437141976594069
+        },
+        "P0": {
+          "simulado": 0.38027510280254884,
+          "teorico": 0.38,
+          "errorRelativoPct": 0.07239547435495584
+        },
+        "Lq": {
+          "simulado": 0.5503302616818431,
+          "teorico": 0.5513105263157895,
+          "errorRelativoPct": 0.1778062611097163
+        },
+        "L": {
+          "simulado": 1.170055158879291,
+          "teorico": 1.1713105263157895,
+          "errorRelativoPct": 0.10717631305228406
+        },
+        "Wq": {
+          "simulado": 4.442057055146908,
+          "teorico": 4.446052631578947,
+          "errorRelativoPct": 0.08986795171204844
+        },
+        "W": {
+          "simulado": 9.444345585007438,
+          "teorico": 9.446052631578947,
+          "errorRelativoPct": 0.018071533561036877
+        },
+        "pEspera": {
+          "simulado": 0.6197340671977564,
+          "teorico": 0.62,
+          "errorRelativoPct": 0.04289238745864986
+        }
+      }
+    },
+    {
+      "nombre": "M/G/1; bimodal; cv=0.9; ρ=0.62",
+      "config": {
+        "modelo": "mg1",
+        "lambda": 0.124,
+        "mu": 0.2,
+        "servidores": 1,
+        "servicio": {
+          "tipo": "bimodal",
+          "cv": 0.9
+        }
+      },
+      "clientesObjetivoPorSemilla": 300000,
+      "clientesLlegados": 971126,
+      "semillas": [
+        {
+          "semilla": 17,
+          "llegadas": 323210,
+          "atendidos": 323208,
+          "enSistema": 2,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.6187599133221557,
+            "P0": 0.38124008667784426,
+            "Lq": 0.8988520676414703,
+            "L": 1.5176119809636317,
+            "Wq": 7.266530313079348,
+            "W": 12.268759578847314,
+            "pEspera": 0.6188441534734491
+          }
+        },
+        {
+          "semilla": 2026,
+          "llegadas": 324442,
+          "atendidos": 324443,
+          "enSistema": 1,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.6226295294929162,
+            "P0": 0.3773704705070837,
+            "Lq": 0.9352167621564565,
+            "L": 1.5578462916493552,
+            "Wq": 7.531772718520606,
+            "W": 12.54608634151285,
+            "pEspera": 0.6227349642310052
+          }
+        },
+        {
+          "semilla": 9103,
+          "llegadas": 323474,
+          "atendidos": 323469,
+          "enSistema": 5,
+          "minutosObservados": 2612903.2258064514,
+          "medidas": {
+            "rho": 0.6194933701792319,
+            "P0": 0.38050662982076816,
+            "Lq": 0.9110369724470815,
+            "L": 1.5305303426263086,
+            "Wq": 7.359017002739726,
+            "W": 12.363121705920774,
+            "pEspera": 0.6204841252666399
+          }
+        }
+      ],
+      "mediciones": {
+        "rho": {
+          "simulado": 0.6202942709981013,
+          "teorico": 0.62,
+          "errorRelativoPct": 0.04746306420988858
+        },
+        "P0": {
+          "simulado": 0.37970572900189875,
+          "teorico": 0.38,
+          "errorRelativoPct": 0.07743973634243517
+        },
+        "Lq": {
+          "simulado": 0.9150352674150027,
+          "teorico": 0.9154789473684211,
+          "errorRelativoPct": 0.048464244283682734
+        },
+        "L": {
+          "simulado": 1.5353295384130983,
+          "teorico": 1.535478947368421,
+          "errorRelativoPct": 0.009730446358690636
+        },
+        "Wq": {
+          "simulado": 7.385773344779893,
+          "teorico": 7.382894736842105,
+          "errorRelativoPct": 0.03899023405309064
+        },
+        "W": {
+          "simulado": 12.39265587542698,
+          "teorico": 12.382894736842104,
+          "errorRelativoPct": 0.07882759881527866
+        },
+        "pEspera": {
+          "simulado": 0.6206877476570315,
+          "teorico": 0.62,
+          "errorRelativoPct": 0.11092704145669373
+        }
+      }
+    }
+  ]
+}

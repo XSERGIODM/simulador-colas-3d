@@ -1,0 +1,73 @@
+{
+ "voz": "es-CO-SalomeNeural",
+ "rate": "-10%",
+ "pitch": "-12Hz",
+ "pasos": [
+  {
+   "id": "paso-01",
+   "titulo": "¿Qué es una cola?",
+   "duracion": 15.96,
+   "bytes": 79800
+  },
+  {
+   "id": "paso-02",
+   "titulo": "Llegadas al azar",
+   "duracion": 15.65,
+   "bytes": 78240
+  },
+  {
+   "id": "paso-03",
+   "titulo": "La fila y su orden",
+   "duracion": 12.77,
+   "bytes": 63840
+  },
+  {
+   "id": "paso-04",
+   "titulo": "El servicio",
+   "duracion": 15.86,
+   "bytes": 79320
+  },
+  {
+   "id": "paso-05",
+   "titulo": "Salida y medidas",
+   "duracion": 13.06,
+   "bytes": 65280
+  },
+  {
+   "id": "paso-06",
+   "titulo": "Ocupación ρ",
+   "duracion": 16.8,
+   "bytes": 84000
+  },
+  {
+   "id": "paso-07",
+   "titulo": "M/M/1: la cafetería",
+   "duracion": 16.63,
+   "bytes": 83160
+  },
+  {
+   "id": "paso-08",
+   "titulo": "M/M/s: Registro y Control",
+   "duracion": 16.18,
+   "bytes": 80880
+  },
+  {
+   "id": "paso-09",
+   "titulo": "M/D/1: carnetización",
+   "duracion": 17.21,
+   "bytes": 86040
+  },
+  {
+   "id": "paso-10",
+   "titulo": "M/G/1: Bienestar Universitario",
+   "duracion": 18.46,
+   "bytes": 92280
+  },
+  {
+   "id": "paso-11",
+   "titulo": "Compara los cuatro",
+   "duracion": 19.27,
+   "bytes": 96360
+  }
+ ]
+}

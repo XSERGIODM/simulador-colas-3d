@@ -1,0 +1,22 @@
+/* Base mínima del documento. Los estilos de la interfaz viven en src/interfaz/. */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* La escena 3D ocupa toda la ventana. */
+#escena {
+  position: fixed;
+  inset: 0;
+}
+
+/* La interfaz va encima y deja pasar los toques a la escena salvo en sus paneles:
+   cada panel de la interfaz debe reactivar pointer-events. */
+#interfaz {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}

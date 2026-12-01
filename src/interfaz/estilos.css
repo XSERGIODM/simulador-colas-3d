@@ -1,0 +1,520 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   Tablero de terminal · interfaz del simulador de colas
+   Universidad de la Amazonia
+
+   Dos superficies y nada más:
+   · el TABLERO, esmalte verde institucional con letras blancas y casillas partidas, para lo
+     vivo y lo que se manda (modelos, cifras, anuncios, teclas);
+   · la PLACA, esmalte blanco con tinta negra, para lo que se lee (paneles, guía, ficha).
+   El rojo solo sella el colapso. Lato es una de las familias que autoriza el Manual de Imagen
+   e Identidad Institucional (versión 2) y va dentro del archivo.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+@font-face {font-family:'Lato';font-style:normal;font-weight:400;font-display:swap;src:url('../../node_modules/@fontsource/lato/files/lato-latin-400-normal.woff2') format('woff2')}
+@font-face {font-family:'Lato';font-style:normal;font-weight:700;font-display:swap;src:url('../../node_modules/@fontsource/lato/files/lato-latin-700-normal.woff2') format('woff2')}
+@font-face {font-family:'Lato';font-style:normal;font-weight:900;font-display:swap;src:url('../../node_modules/@fontsource/lato/files/lato-latin-900-normal.woff2') format('woff2')}
+
+.t-app {
+  /* Marca */
+  --verde:#0B750E; --rojo:#E81312;
+  /* Tablero */
+  --campo:var(--verde); --campo-hondo:#075409; --casilla:#0a1d0c;
+  --tiza:#ffffff; --tiza-2:#d3ebd4; --filete:rgba(255,255,255,.26);
+  /* Placa */
+  --placa:#ffffff; --placa-2:#f0f5ee; --tinta:#222222; --tinta-2:#4b594e; --regla:#d5dcd2;
+  --acento:var(--verde); --sobre-acento:#ffffff;
+  --sombra:0 14px 34px rgba(8,36,12,.26);
+  --radio:12px; --radio-tablero:6px; --radio-tecla:6px;
+  --fuente:'Lato',Arial,'Helvetica Neue',Helvetica,sans-serif;
+  --columnas:48px minmax(0,1fr) 64px 48px;
+  font:15px/1.5 var(--fuente);
+  color:var(--tinta);
+  color-scheme:light;
+  -webkit-text-size-adjust:100%;
+}
+/* De noche el tablero conserva el verde institucional: solo se oscurecen las placas. */
+[data-tema="oscuro"] .t-app {
+  --placa:#141a15; --placa-2:#1c241d; --tinta:#eef1ec; --tinta-2:#a9b6ab; --regla:#2e3a30;
+  --acento:#4cb64f; --sobre-acento:#08150a;
+  --sombra:0 14px 34px rgba(0,0,0,.55);
+  color-scheme:dark;
+}
+
+.t-app *, .t-app *::before, .t-app *::after {box-sizing:border-box}
+.t-app [hidden] {display:none!important}
+/* Los reinicios van con :where() para que cualquier regla del tablero los venza. */
+.t-app :where(h1,h2,h3,p,figure,dl,dd,ol) {margin:0;padding:0}
+.t-app :where(ol) {list-style:none}
+.t-app :where(button,select,input) {font:inherit;color:inherit;touch-action:manipulation}
+.t-app ::selection {background:var(--acento);color:var(--sobre-acento)}
+.t-tablero ::selection,.t-anden ::selection,.t-bienvenida ::selection {background:var(--tiza);color:var(--campo)}
+.t-app :focus-visible {outline:3px solid var(--foco,var(--acento));outline-offset:2px}
+.t-tablero,.t-anden,.t-bienvenida,.t-panel-cabecera {--foco:var(--tiza)}
+.t-sr {position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.t-icono {flex-shrink:0;display:block}
+
+/* ── Tablero y andén: las dos bandas ──────────────────────────────────────── */
+
+.t-tablero,.t-anden {
+  position:absolute;left:8px;right:8px;
+  background:var(--campo);color:var(--tiza);
+  /* Carcasa propia: canto más recto que las placas y un filete interior de esmalte. */
+  border-radius:var(--radio-tablero);box-shadow:var(--sombra),inset 0 0 0 1px rgba(255,255,255,.16);
+  pointer-events:auto;
+}
+.t-tablero {top:max(8px,env(safe-area-inset-top));padding:10px 10px 8px}
+.t-anden {
+  bottom:max(8px,env(safe-area-inset-bottom));padding:8px 10px 10px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center;
+}
+
+.t-rotulo {display:flex;align-items:center;gap:10px;min-width:0}
+/* El logosímbolo va siempre sobre su placa blanca: no se recolorea ni se deforma. */
+.t-placa-logo {flex-shrink:0;width:32px;height:32px;padding:3px;background:#ffffff;border-radius:7px;object-fit:contain}
+.t-titulo {min-width:0}
+.t-tablero h1 {font:900 13px/1.12 var(--fuente);letter-spacing:.045em;text-transform:uppercase;text-wrap:balance}
+.t-creditos {display:none;font:700 12px/1.35 var(--fuente);color:var(--tiza-2)}
+.t-creditos span+span::before {content:" · "}
+.t-rotulo-teclas {margin-left:auto;display:flex;gap:6px;flex-shrink:0}
+
+.t-tabla {margin-top:8px}
+.t-encabezados,.t-fila {display:grid;grid-template-columns:var(--columnas);align-items:center;column-gap:8px}
+.t-encabezados {
+  padding:0 8px 5px;border-bottom:1px solid var(--filete);
+  font:900 10px/1 var(--fuente);letter-spacing:.02em;text-transform:uppercase;color:var(--tiza-2);
+}
+.t-fila {
+  width:100%;min-height:26px;padding:3px 8px;
+  border:0;border-bottom:1px solid var(--filete);border-radius:0;
+  background:none;color:var(--tiza);text-align:left;cursor:pointer;
+  font:900 11.5px/1 var(--fuente);letter-spacing:.05em;text-transform:uppercase;
+}
+.t-app .t-fila:last-child {border-bottom-color:transparent}
+.t-fila:hover {background:rgba(255,255,255,.1)}
+/* Foco de corredor: la fila elegida crece y sus cifras mandan; las demás quedan como contexto. */
+.t-fila[aria-pressed="true"] {min-height:38px;font-size:14px;background:var(--campo-hondo);border-radius:4px;border-bottom-color:transparent}
+.t-fila[aria-pressed="true"] .t-casillas {font-size:16px}
+.t-comparando .t-fila .t-casillas {font-size:14px}
+.t-fila.t-apagada {color:var(--tiza-2)}
+.t-c-modelo {text-transform:none;letter-spacing:.02em;white-space:nowrap}
+/* Un texto largo parte en dos renglones antes que cortarse. */
+.t-c-lugar {min-width:0;line-height:1.1;text-wrap:balance}
+/* Dos piezas separadas por un punto medio. Si no caben juntas, la segunda baja de renglón
+   y su punto queda fuera del recorte: nunca cuelga un separador suelto. */
+.t-c-servicio {min-width:0;display:flex;flex-wrap:wrap;overflow:hidden;line-height:1.15}
+.t-c-servicio>span {position:relative;margin:0 1.1em 0 -1.1em;padding-left:1.1em;white-space:nowrap}
+.t-c-servicio>span:last-child {margin-right:0}
+.t-c-servicio>span::before {content:"·";position:absolute;left:0;width:1.1em;text-align:center}
+.t-c-lugar {letter-spacing:.01em}
+.t-c-num {justify-self:end;text-align:right}
+.t-c-estado {justify-self:start;white-space:nowrap}
+.t-tabla .t-c-servicio,.t-tabla .t-c-espera,.t-tabla .t-c-estado {display:none}
+/* Las reglas de celda van solo en las filas: los encabezados conservan su propia letra. */
+.t-fila .t-c-servicio {font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--tiza-2)}
+.t-fila[aria-pressed="true"] .t-c-servicio,.t-comparando .t-fila .t-c-servicio {color:var(--tiza)}
+.t-fila .t-c-estado {font-size:12px}
+.t-apagada .t-c-estado {color:var(--tiza-2);font-weight:700}
+/* El colapso no borra las cifras: sella la fila en rojo. */
+.t-colapsada .t-c-estado {padding:4px 8px 3px;background:var(--rojo);color:#ffffff;font-weight:900;border-radius:3px;transform:rotate(-1.5deg)}
+.t-colapsada [data-celda="ocup"] .t-casilla {background:var(--rojo);color:#ffffff}
+
+/* Casillas partidas: una por carácter. La bisagra va detrás de la letra, para no tacharla. */
+.t-casillas {display:inline-flex;gap:1px;font-variant-numeric:tabular-nums;white-space:pre}
+.t-casilla {
+  position:relative;isolation:isolate;display:inline-block;min-width:.92em;padding:.24em .08em .2em;
+  background:var(--casilla);color:#ffffff;border-radius:2px;text-align:center;line-height:1;
+}
+.t-casilla::after {content:"";position:absolute;z-index:-1;left:0;right:0;top:calc(50% - .5px);height:1px;background:rgba(255,255,255,.2)}
+/* Lo previsto por la teoría se lee más tenue que lo que pasa en vivo. */
+.t-apagada .t-casilla {color:rgba(255,255,255,.66)}
+
+/* Teclas del tablero */
+.t-tecla {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:38px;padding:0 12px;
+  border:1.5px solid rgba(255,255,255,.72);border-radius:var(--radio-tecla);
+  background:transparent;color:var(--tiza);cursor:pointer;white-space:nowrap;
+  font:900 11px/1 var(--fuente);letter-spacing:.07em;text-transform:uppercase;
+}
+.t-tecla:hover {background:rgba(255,255,255,.14)}
+.t-tecla:active {transform:translateY(1px)}
+.t-tecla[aria-pressed="true"],.t-tecla[aria-expanded="true"],.t-tecla-clara {background:var(--tiza);border-color:var(--tiza);color:var(--campo)}
+.t-tecla-clara:hover,.t-tecla[aria-pressed="true"]:hover,.t-tecla[aria-expanded="true"]:hover {background:var(--tiza-2);border-color:var(--tiza-2)}
+.t-tecla:disabled {opacity:.45;cursor:default}
+.t-solo-icono {width:38px;padding:0}
+.t-rotulo-teclas .t-tecla {min-height:32px;padding:0 10px}
+.t-rotulo-teclas .t-solo-icono {width:32px;padding:0}
+select.t-tecla {
+  appearance:none;-webkit-appearance:none;padding-right:28px;text-align:left;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 8l4.5 4.5L14.500 8'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 8px center;background-size:14px;
+}
+select.t-tecla option {color:#222222;background:#ffffff;text-transform:none}
+
+/* Andén: anuncios, mando y accesos */
+.t-colapso {
+  grid-column:1/-1;padding:6px 10px 5px;background:var(--rojo);color:#ffffff;border-radius:4px;
+  font:900 11px/1.3 var(--fuente);letter-spacing:.05em;text-transform:uppercase;
+}
+.t-colapso span {display:none}
+.t-anuncios {grid-column:1/-1;display:grid;gap:3px;min-width:0}
+.t-anuncios li {
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;
+  font:900 11.5px/1.25 var(--fuente);letter-spacing:.05em;text-transform:uppercase;color:var(--tiza-2);
+}
+.t-anuncios li>span:last-child {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t-anuncios li:first-child {color:var(--tiza)}
+.t-anuncios li:nth-child(n+3) {display:none}
+.t-anuncio-minuto {font-variant-numeric:tabular-nums;color:var(--tiza-2)}
+.t-anuncio-vacio {grid-template-columns:1fr!important;font-weight:700!important}
+
+.t-mando {display:flex;align-items:center;gap:6px;min-width:0}
+.t-mando [data-accion="pausa"] {width:40px;padding:0}
+.t-mando [data-accion="pausa"] span {display:none}
+.t-reloj {display:flex;align-items:center;gap:6px;font:900 13px/1 var(--fuente)}
+.t-etiqueta {display:none;font:900 9px/1 var(--fuente);letter-spacing:.13em;text-transform:uppercase;color:var(--tiza-2)}
+.t-solo-ancho {display:none}
+
+.t-accesos {position:relative;display:flex;gap:6px}
+.t-accesos-resto {display:none}
+/* En el teléfono las demás herramientas salen en una placa sobre el andén. */
+.t-menu-abierto .t-accesos-resto {
+  position:absolute;right:0;bottom:calc(100% + 16px);z-index:6;
+  display:grid;gap:2px;min-width:190px;padding:6px;
+  background:var(--placa);border-radius:var(--radio);box-shadow:var(--sombra);
+}
+.t-menu-abierto .t-accesos-resto .t-tecla {
+  justify-content:flex-start;min-height:42px;border-color:transparent;color:var(--tinta);
+  font-size:12px;--foco:var(--acento);
+}
+.t-menu-abierto .t-accesos-resto .t-tecla:hover {background:var(--placa-2)}
+.t-menu-abierto .t-accesos-resto .t-tecla[aria-expanded="true"] {background:var(--acento);color:var(--sobre-acento)}
+
+/* ── Placas: lo que se lee ────────────────────────────────────────────────── */
+
+.t-placa {
+  background:var(--placa);color:var(--tinta);
+  border-radius:var(--radio);box-shadow:var(--sombra);
+  pointer-events:auto;
+}
+.t-tecla-placa {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:42px;padding:0 14px;
+  border:1.5px solid var(--tinta);border-radius:var(--radio-tecla);
+  background:var(--placa);color:var(--tinta);cursor:pointer;
+  font:900 11.5px/1.15 var(--fuente);letter-spacing:.06em;text-transform:uppercase;
+}
+.t-tecla-placa:hover {background:var(--placa-2)}
+.t-tecla-placa:active {transform:translateY(1px)}
+.t-tecla-placa:disabled {opacity:.35;cursor:default}
+.t-tecla-placa.t-llena,.t-tecla-placa[aria-pressed="true"] {background:var(--acento);border-color:var(--acento);color:var(--sobre-acento)}
+.t-tecla-placa.t-llena:hover,.t-tecla-placa[aria-pressed="true"]:hover {filter:brightness(1.08)}
+.t-tecla-placa.t-solo-icono {width:34px;min-height:34px;padding:0;border-color:transparent}
+.t-ancha {width:100%}
+
+/* Panel */
+.t-panel {
+  position:absolute;z-index:3;left:8px;right:8px;bottom:var(--t-suelo,120px);
+  max-height:min(46svh,calc(100svh - var(--t-suelo,120px) - 74px));
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.t-panel-cabecera {
+  flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:6px 6px 6px 16px;background:var(--campo);color:var(--tiza);
+}
+.t-panel-cabecera h2 {font:900 14px/1.2 var(--fuente);letter-spacing:.05em;text-transform:uppercase}
+.t-panel-cabecera .t-tecla {border-color:transparent}
+.t-panel-cuerpo {
+  overflow-y:auto;overscroll-behavior:contain;padding:14px 16px 20px;
+  scrollbar-width:thin;scrollbar-color:var(--acento) transparent;caret-color:var(--acento);
+}
+.t-panel-cuerpo h3 {font:900 16px/1.25 var(--fuente);margin:24px 0 8px;text-wrap:balance}
+.t-panel-cuerpo [data-seccion]>h3:first-child,.t-panel-cuerpo [data-ref]>h3:first-child {margin-top:4px}
+.t-panel-cuerpo p {font-size:14.5px;line-height:1.55;max-width:68ch}
+.t-panel-cuerpo p+p {margin-top:10px}
+.t-app .q-nota,.t-ayuda {font-size:12.5px;line-height:1.5;color:var(--tinta-2)}
+.t-app .q-nota {margin-bottom:12px}
+.t-firma {margin-top:26px!important;padding-top:12px;border-top:1px solid var(--regla);font-size:12px!important;color:var(--tinta-2)}
+
+/* Controles */
+.t-control {display:grid;gap:2px;margin:18px 0}
+.t-control-nombre {font-size:13px;color:var(--tinta-2)}
+.t-control strong {font:900 22px/1.15 var(--fuente);font-variant-numeric:tabular-nums}
+.t-app input[type="range"] {
+  appearance:none;-webkit-appearance:none;width:100%;height:30px;margin:4px 0 0;background:transparent;cursor:pointer;
+}
+.t-app input[type="range"]::-webkit-slider-runnable-track {height:4px;background:var(--regla);border-radius:2px}
+.t-app input[type="range"]::-moz-range-track {height:4px;background:var(--regla);border-radius:2px}
+.t-app input[type="range"]::-webkit-slider-thumb {
+  appearance:none;-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;
+  background:var(--acento);border:3px solid var(--placa);border-radius:6px;box-shadow:0 2px 7px rgba(8,36,12,.4);
+}
+.t-app input[type="range"]::-moz-range-thumb {
+  width:18px;height:18px;background:var(--acento);border:3px solid var(--placa);border-radius:6px;box-shadow:0 2px 7px rgba(8,36,12,.4);
+}
+.t-campo {
+  appearance:none;-webkit-appearance:none;width:100%;min-height:44px;margin-top:6px;padding:0 38px 0 12px;
+  border:1.5px solid var(--tinta);border-radius:var(--radio-tecla);background-color:var(--placa);color:var(--tinta);
+  font:700 14px/1 var(--fuente);cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23808a82' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 8l4.5 4.5L14.500 8'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;background-size:16px;
+}
+.t-escenarios {display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.t-escenarios .t-tecla-placa {flex-direction:column;gap:3px;min-height:54px;padding:6px 4px}
+.t-escenarios small {font:700 11px/1 var(--fuente);letter-spacing:0;text-transform:none;color:var(--tinta-2)}
+.t-acciones,.t-zonas {display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+
+/* Qué estás viendo */
+.t-kendall>div {display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--regla)}
+.t-kendall dt {font:900 30px/1 var(--fuente);color:var(--acento)}
+.t-kendall dd {font-size:13.5px;line-height:1.5}
+.t-kendall dd b {display:block}
+.t-escala {display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;font-size:11.5px;line-height:1.3}
+.t-escala i {display:block;height:8px;margin-bottom:5px;border-radius:2px}
+
+/* Medidas: una tabla de tablero sobre placa */
+.t-medidas {margin-bottom:26px}
+.t-medidas h3 {margin-bottom:2px}
+.t-medidas table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.t-medidas thead th {padding:0 0 6px 10px;border-bottom:1.5px solid var(--tinta);font:900 11px/1.2 var(--fuente);letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-2);text-align:right}
+.t-medidas thead th:first-child {padding-left:0;text-align:left}
+.t-medidas tbody th {padding:9px 8px 9px 0;font:700 13px/1.3 var(--fuente);text-align:left}
+.t-medidas tbody th span {display:block;font:400 11.5px/1.3 var(--fuente);color:var(--tinta-2)}
+.t-medidas td {padding:9px 0 9px 8px;font:700 13px/1.3 var(--fuente);text-align:right;white-space:nowrap;vertical-align:top}
+.t-medidas td:nth-child(2) {font-weight:900}
+.t-medidas td:last-child {font-weight:400;color:var(--tinta-2)}
+.t-medidas tbody tr {border-bottom:1px solid var(--regla)}
+.t-alerta {margin:8px 0 12px!important;padding:8px 10px;background:var(--rojo);color:#ffffff;border-radius:6px;font:700 12.5px/1.4 var(--fuente)!important}
+
+/* Gráficas y fórmulas (marcado de graficas.js y formulas.js) */
+.t-app figure {padding-top:14px;margin:18px 0;border-top:1px solid var(--regla)}
+.t-app figcaption {font:900 15px/1.3 var(--fuente);margin-bottom:8px;text-wrap:balance}
+.q-grafica {display:block;width:100%;height:auto;overflow:visible}
+.q-grafica text {fill:var(--tinta-2);font:10px var(--fuente);font-variant-numeric:tabular-nums}
+.q-grafica .q-etiqueta {fill:var(--tinta);font-weight:700;paint-order:stroke;stroke:var(--placa);stroke-width:3px;stroke-linejoin:round}
+.q-rejilla {fill:none;stroke:var(--regla);stroke-width:1}
+.q-observado {fill:none;stroke:var(--acento);stroke-width:2.2;stroke-linejoin:round}
+.q-teoria {fill:none;stroke:var(--tinta);stroke-width:1.6;stroke-dasharray:5 4}
+.q-barra {fill:var(--acento)}
+.q-vacio {padding:14px;background:var(--placa-2);border-radius:8px;font-size:12.5px;color:var(--tinta-2)}
+.q-compara-fila {display:grid;grid-template-columns:54px 1fr;gap:8px;margin:14px 0}
+.q-compara-fila b {font:900 12px/1.2 var(--fuente)}
+.q-compara-fila small {display:block;font-size:11.5px;color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.q-barra-compara {display:block;height:8px;max-width:100%;background:var(--acento);border-radius:2px}
+.q-meta-compara {display:block;height:0;max-width:100%;margin-top:5px;border-top:2px dashed var(--tinta)}
+.q-formulas {list-style:none;margin:0;padding:0}
+.q-formulas li {padding:12px 0;border-top:1px solid var(--regla)}
+.q-formulas h3 {margin:0 0 6px!important}
+.q-formulas p {font:400 13.5px/1.8 var(--fuente);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+/* Glosario */
+.t-glosario details {border-bottom:1px solid var(--regla)}
+.t-glosario summary {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;
+  font:700 14.5px/1.3 var(--fuente);cursor:pointer;list-style:none;
+}
+.t-glosario summary::-webkit-details-marker {display:none}
+.t-glosario summary .t-icono {color:var(--tinta-2);transform:rotate(90deg)}
+.t-glosario details[open] summary .t-icono {transform:rotate(-90deg)}
+.t-glosario details p {padding:0 0 14px;font-size:13.5px;color:var(--tinta-2)}
+
+/* Guía flotante: una placa pequeña sobre el andén; explica sin tapar la escena. */
+.t-guia {position:absolute;z-index:4;left:8px;right:8px;bottom:var(--t-suelo,120px);padding:10px 10px 10px 16px}
+.t-guia-cabecera {display:flex;align-items:flex-start;gap:4px}
+.t-guia-cabecera h2 {flex:1;min-width:0;margin-right:6px}
+/* Tecla de voz: llena cuando la narración está activa; late mientras suena. */
+.t-guia-cabecera [data-accion="voz"][aria-pressed="false"] {color:var(--tinta-2)}
+.t-guia h2 {font:900 17px/1.2 var(--fuente);padding-top:6px;text-wrap:balance}
+.t-guia-texto {margin-top:2px;padding-right:6px;font-size:13.5px;line-height:1.45;color:var(--tinta-2);max-width:60ch}
+.t-guia-pie {display:flex;align-items:center;gap:10px;margin-top:10px}
+.t-guia-paso {font:900 11px/1 var(--fuente);font-variant-numeric:tabular-nums;white-space:nowrap}
+.t-guia-puntos {flex:1;display:flex;gap:3px;max-width:130px;margin-right:auto}
+.t-guia-puntos i {flex:1;height:3px;border-radius:2px;background:var(--regla)}
+.t-guia-puntos i.t-activo {background:var(--acento)}
+.t-guia-pie .t-tecla-placa {min-height:36px}
+.t-guia-pie .t-solo-icono {width:36px;border-color:var(--tinta)}
+
+/* Ficha de lo que se toca en la escena */
+.t-ficha {position:absolute;z-index:4;left:8px;right:8px;bottom:var(--t-suelo,120px);padding:10px 44px 10px 14px}
+.t-ficha>.t-solo-icono {position:absolute;top:6px;right:6px}
+.t-ficha h2 {font:900 15px/1.2 var(--fuente);margin-bottom:6px}
+.t-ficha p {font-size:13px;color:var(--tinta-2)}
+.t-ficha dl {display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:10px}
+.t-ficha dl>div {font-size:11.5px;line-height:1.25}
+.t-ficha dt {color:var(--tinta-2)}
+.t-ficha dd {margin-top:2px;font-size:15px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t-con-panel .t-ficha,.t-con-guia .t-ficha {display:none}
+
+/* ── Bienvenida: la portada, un tablero a pantalla completa ───────────────── */
+
+.t-bienvenida {
+  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;
+  background:var(--campo);color:var(--tiza);overflow:auto;--foco:var(--tiza);
+  pointer-events:auto; /* #interfaz no recibe punteros; la portada sí */
+}
+.t-bienvenida::backdrop {background:var(--campo)}
+.t-bienvenida-caja {
+  min-height:100%;max-width:1040px;margin:0 auto;padding:18px;
+  display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,1.9vh,26px);
+}
+.t-bienvenida .t-placa-logo {width:52px;height:52px;padding:5px;border-radius:10px}
+.t-bienvenida h2 {font:900 clamp(34px,min(11.5vw,6.4vh),60px)/.94 var(--fuente);letter-spacing:-.015em;text-transform:uppercase;text-wrap:balance}
+/* Las cuatro rutas: el modelo en casillas y su lugar del campus. */
+.t-bienvenida-modelos {display:grid;font:900 15px/1 var(--fuente)}
+.t-bienvenida-modelos li {display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:5px 0;border-bottom:1px solid var(--filete)}
+.t-bienvenida-modelos li:first-child {border-top:1px solid var(--filete)}
+.t-bienvenida-modelos .t-casilla {width:1.04em;min-width:0}
+.t-bienvenida-lugar {font:900 12.5px/1.1 var(--fuente);letter-spacing:.04em;text-transform:uppercase;text-wrap:balance}
+.t-bienvenida-texto {max-width:58ch;font-size:14px;line-height:1.5;color:var(--tiza)}
+.t-bienvenida-creditos {max-width:640px;border-top:1px solid var(--filete)}
+.t-bienvenida-creditos>div {display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--filete)}
+.t-bienvenida-creditos dt {font:900 10.5px/1.2 var(--fuente);letter-spacing:.1em;text-transform:uppercase;color:var(--tiza-2)}
+.t-bienvenida-creditos dd {font:700 13px/1.3 var(--fuente)}
+.t-bienvenida-teclas {display:grid;gap:8px}
+.t-bienvenida-teclas .t-tecla {min-height:46px;padding:0 18px;font-size:12px}
+
+/* ── En el teléfono, con un panel, la guía o una ficha, las bandas se recogen ─ */
+
+@media(max-width:759.98px){
+  /* El tablero queda en sus filas encendidas: la cifra que se mueve sigue a la vista. */
+  .t-con-panel .t-rotulo,.t-con-guia .t-rotulo,.t-con-ficha .t-rotulo {display:none}
+  .t-con-panel .t-tabla,.t-con-guia .t-tabla,.t-con-ficha .t-tabla {margin-top:0}
+  .t-con-panel .t-tablero,.t-con-guia .t-tablero,.t-con-ficha .t-tablero {padding:8px 10px 6px}
+  .t-con-panel .t-fila.t-apagada,.t-con-guia .t-fila.t-apagada,.t-con-ficha .t-fila.t-apagada {display:none}
+  .t-comparando.t-con-panel .t-panel {max-height:38svh}
+  .t-con-panel .t-anden .t-anuncios,.t-con-panel .t-anden .t-mando,.t-con-panel .t-anden .t-colapso {display:none}
+  .t-con-panel .t-anden {grid-template-columns:1fr}
+  .t-con-panel .t-accesos {justify-content:flex-end}
+  .t-con-guia .t-anuncios,.t-con-ficha .t-anuncios {display:none}
+}
+/* Portada en pantallas bajas: los lugares ya están en las rutas. */
+@media(max-width:759.98px) and (max-height:639.98px){
+  .t-bienvenida-texto {display:none}
+  .t-bienvenida .t-placa-logo {width:44px;height:44px}
+  .t-bienvenida-teclas .t-tecla {min-height:44px}
+}
+@media(max-width:379.98px){
+  .t-app {--columnas:44px minmax(0,1fr) 60px 46px}
+  .t-encabezados {font-size:9.5px;letter-spacing:0}
+  .t-fila {font-size:11px}
+  .t-c-lugar {letter-spacing:0}
+  .t-fila[aria-pressed="true"] {font-size:13px}
+  .t-fila[aria-pressed="true"] .t-casillas {font-size:15px}
+  .t-reloj {display:none}
+}
+
+/* ── Pantallas anchas: el tablero muestra todas sus columnas ──────────────── */
+
+@media(min-width:760px){
+  /* --u: la letra del tablero crece con la pantalla, para que se lea proyectado. */
+  .t-app {
+    --u:clamp(14px,1.1vw,20px);
+    --columnas:calc(var(--u)*4.8) minmax(0,1fr) calc(var(--u)*6.6) calc(var(--u)*5) calc(var(--u)*8.3) calc(var(--u)*9.8);
+  }
+  .t-tablero,.t-anden {left:12px;right:12px}
+  .t-tablero {top:12px;padding:12px 16px 12px 18px}
+  .t-rotulo {gap:14px}
+  .t-placa-logo {width:44px;height:44px;padding:4px;border-radius:9px}
+  .t-tablero h1 {font-size:calc(var(--u)*1.5);line-height:1.1}
+  .t-creditos {display:block;margin-top:4px;font-size:max(12px,calc(var(--u)*.86))}
+  .t-tabla {margin-top:10px}
+  .t-encabezados,.t-fila {column-gap:10px}
+  .t-encabezados {padding:0 10px 6px;font-size:max(11px,calc(var(--u)*.8));letter-spacing:.1em}
+  .t-c-lugar {letter-spacing:.03em}
+  .t-fila {min-height:calc(var(--u)*2.4);padding:3px 10px;font-size:calc(var(--u)*.93)}
+  .t-fila[aria-pressed="true"] {min-height:calc(var(--u)*3.4);font-size:calc(var(--u)*1.25)}
+  .t-fila[aria-pressed="true"] .t-casillas {font-size:calc(var(--u)*1.7)}
+  .t-comparando .t-fila .t-casillas {font-size:calc(var(--u)*1.2)}
+  .t-tabla .t-c-estado,.t-encabezados .t-c-espera {display:block}
+  .t-fila .t-c-espera {display:inline-flex}
+  .t-fila .t-c-servicio,.t-fila .t-c-estado {font-size:calc(var(--u)*.9)}
+  .t-c-estado {margin-left:calc(var(--u)*.7)}
+
+  .t-tecla {min-height:calc(var(--u)*2.9);padding:0 calc(var(--u)*.95);font-size:max(12px,calc(var(--u)*.86))}
+  .t-solo-icono {width:calc(var(--u)*2.9);padding:0}
+  .t-rotulo-teclas .t-tecla {min-height:calc(var(--u)*2.6);padding:0 calc(var(--u)*.8)}
+  .t-rotulo-teclas .t-solo-icono {width:calc(var(--u)*2.6);padding:0}
+  select.t-tecla {padding-right:30px}
+
+  .t-anden {bottom:12px;padding:10px 12px 12px 18px;grid-template-columns:minmax(0,1fr) auto;gap:10px 22px}
+  .t-colapso {font-size:max(11px,calc(var(--u)*.86))}
+  .t-colapso span {display:inline}
+  .t-anuncios {grid-column:1}
+  .t-anuncios li {font-size:var(--u)}
+  .t-anuncios li:nth-child(n+3) {display:grid}
+  .t-mando {grid-column:2;gap:8px}
+  .t-mando [data-accion="pausa"] {width:auto;padding:0 calc(var(--u)*1.1)}
+  .t-mando [data-accion="pausa"] span,.t-etiqueta {display:inline}
+  .t-etiqueta {font-size:max(11px,calc(var(--u)*.8));letter-spacing:.1em}
+  .t-reloj {font-size:calc(var(--u)*1.2)}
+  .t-solo-ancho {display:inline-flex}
+  .t-solo-estrecho {display:none}
+  .t-accesos {grid-column:1/-1;gap:8px;padding-top:10px;border-top:1px solid var(--filete)}
+  .t-accesos-resto {display:contents}
+
+  .t-panel {left:auto;right:12px;top:var(--t-techo,190px);bottom:var(--t-suelo,140px);width:410px;max-height:none}
+  .t-panel-cabecera {padding:8px 8px 8px 20px}
+  .t-panel-cabecera h2 {font-size:15px}
+  .t-panel-cuerpo {padding:18px 20px 24px}
+  .t-guia {left:12px;right:auto;top:var(--t-techo,190px);bottom:auto;width:344px;padding:14px 14px 14px 20px}
+  .t-guia h2 {font-size:20px}
+  .t-guia-texto {font-size:14.5px}
+  .t-guia-pie {margin-top:14px}
+  .t-ficha {left:12px;right:auto;width:280px;padding:12px 44px 12px 16px}
+  .t-ficha h2 {font-size:16px;margin-bottom:8px}
+  .t-ficha dl {display:block}
+  .t-ficha dl>div {display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-top:1px solid var(--regla);font-size:12.5px;line-height:1.5}
+  .t-ficha dd {margin-top:0;font-size:inherit}
+
+  .t-bienvenida-caja {padding:clamp(28px,5vh,64px) clamp(32px,5vw,80px)}
+  .t-bienvenida .t-placa-logo {width:88px;height:88px;padding:8px;border-radius:14px}
+  .t-bienvenida h2 {font-size:clamp(48px,min(6.6vw,11vh),96px)}
+  .t-bienvenida-modelos {font-size:20px}
+  .t-bienvenida-modelos li {gap:16px;padding:9px 0}
+  .t-bienvenida-lugar {font-size:16px}
+  .t-bienvenida-texto {font-size:clamp(16px,1.5vw,18px);line-height:1.55}
+  .t-bienvenida-creditos>div {grid-template-columns:110px minmax(0,1fr);gap:14px;padding:9px 0}
+  .t-bienvenida-creditos dt {font-size:11px}
+  .t-bienvenida-creditos dd {font:900 14px/1.3 var(--fuente);letter-spacing:.04em;text-transform:uppercase}
+  .t-bienvenida-teclas {display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .t-bienvenida-teclas .t-tecla {min-height:50px;padding:0 22px;font-size:12.5px}
+}
+@media(min-width:960px){
+  .t-app {--columnas:calc(var(--u)*4.8) minmax(0,1.45fr) minmax(0,1fr) calc(var(--u)*6.6) calc(var(--u)*5) calc(var(--u)*8.3) calc(var(--u)*9.8)}
+  .t-tabla .t-c-servicio {display:block}
+}
+/* Desde aquí el rótulo y la tabla caben lado a lado sin partir ningún nombre. */
+@media(min-width:1270px){
+  .t-tablero {padding:14px 16px 12px 18px;display:grid;grid-template-columns:calc(var(--u)*15.5) minmax(0,1fr);gap:0 24px;align-items:center}
+  .t-rotulo {display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center}
+  .t-titulo {display:contents}
+  .t-placa-logo {width:calc(var(--u)*3.5);height:calc(var(--u)*3.5);padding:5px;border-radius:10px}
+  .t-tablero h1 {font-size:calc(var(--u)*1.48)}
+  /* Créditos en dos renglones fijos: materia y docente. */
+  .t-creditos {grid-column:1/-1;margin-top:0}
+  .t-creditos span {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .t-creditos span+span::before {content:none}
+  .t-rotulo-teclas {grid-column:1/-1;margin-left:0}
+  .t-tabla {margin-top:0}
+}
+/* Pantallas anchas pero bajas (portátiles de 768 px): dos anuncios, para no quitarle alto a la escena. */
+@media(min-width:760px) and (max-height:799.98px){
+  .t-anuncios li:nth-child(n+3) {display:none}
+}
+/* Portada ancha: a la derecha, las cuatro rutas del tablero. */
+@media(min-width:900px){
+  .t-bienvenida-caja {display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);column-gap:clamp(32px,5vw,80px);row-gap:clamp(12px,2.2vh,24px);align-content:center;max-width:1360px}
+  .t-bienvenida-caja>* {grid-column:1}
+  .t-bienvenida-caja>.t-bienvenida-modelos {grid-column:2;grid-row:1 / span 5;align-self:center}
+  .t-bienvenida-modelos li {gap:20px;padding:18px 0}
+  .t-bienvenida-modelos .t-casillas {font-size:clamp(22px,2.3vw,36px)}
+  .t-bienvenida-lugar {font-size:clamp(16px,1.6vw,25px)}
+}
+/* Las placas entran con un único gesto; el resto del movimiento es el volteo de las casillas. */
+@media(prefers-reduced-motion:no-preference){
+  .t-panel,.t-guia,.t-ficha {animation:t-entra .22s cubic-bezier(.16,1,.3,1)}
+  @keyframes t-entra {from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)}}
+  .t-tecla,.t-tecla-placa,.t-fila {transition:background-color .12s ease-out,color .12s ease-out,border-color .12s ease-out}
+  .t-sonando .t-icono path:last-child {animation:t-onda 1.1s ease-in-out infinite}
+  @keyframes t-onda {0%,100%{opacity:1} 50%{opacity:.35}}
+}

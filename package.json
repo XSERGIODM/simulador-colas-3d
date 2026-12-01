@@ -1,0 +1,24 @@
+{
+  "name": "simulador-colas-3d",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Simulador 3D didáctico de modelos de colas M/M/1, M/M/s, M/D/1 y M/G/1",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/entregar.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "validar": "node scripts/validar.mjs",
+    "pdf": "python -X utf8 scripts/pdf/generar.py"
+  },
+  "dependencies": {
+    "@fontsource/lato": "^5.3.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.3.8",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.1"
+  }
+}

@@ -1,0 +1,33 @@
+export const GLOSARIO = [
+  { termino: 'λ (lambda)', definicion: 'Tasa media de llegada: cuántos clientes llegan por unidad de tiempo.' },
+  { termino: 'μ (mu)', definicion: 'Tasa media de servicio de cada servidor: cuántos clientes puede atender por unidad de tiempo.' },
+  { termino: 'ρ (rho)', definicion: 'Ocupación media: proporción de la capacidad de servicio utilizada. El sistema es estable si es menor que 1.' },
+  { termino: 'L', definicion: 'Número promedio de clientes en el sistema, incluyendo quienes esperan y quienes reciben servicio.' },
+  { termino: 'Lq', definicion: 'Número promedio de clientes que esperan en la fila.' },
+  { termino: 'W', definicion: 'Tiempo promedio de un cliente en el sistema, desde su llegada hasta su salida.' },
+  { termino: 'Wq', definicion: 'Tiempo promedio que un cliente espera en la fila antes de ser atendido.' },
+  { termino: 'P0', definicion: 'Probabilidad de que no haya clientes en el sistema.' },
+  { termino: 'Probabilidad de esperar', definicion: 'Probabilidad de que un cliente que llega tenga que esperar antes de iniciar su servicio.' },
+  { termino: 'FIFO', definicion: 'Se atiende antes a quien llegó primero. Con varios servidores, el orden de terminación puede ser diferente.' },
+  { termino: 'Proceso de Poisson', definicion: 'Modelo de llegadas al azar con tasa media constante y cantidades independientes en intervalos separados.' },
+  { termino: 'Distribución exponencial', definicion: 'Distribución de tiempos aleatorios sin memoria; se usa para los intervalos entre llegadas de Poisson y para el servicio M.' },
+  { termino: 'Notación de Kendall', definicion: 'La forma A/S/c describe las llegadas, la distribución del tiempo de servicio y el número de servidores. M indica llegadas de Poisson o servicio exponencial; D, servicio determinista; G, servicio general.' },
+  { termino: 'Ley de Little', definicion: 'Relaciona el número medio de clientes, la tasa de llegada y el tiempo medio: L = λ·W y Lq = λ·Wq, en condiciones estables.' },
+  { termino: 'Pollaczek-Khinchine', definicion: 'Relación para M/G/1 que permite calcular la espera media a partir de la tasa de llegada y los dos primeros momentos del tiempo de servicio.' },
+  { termino: 'Erlang C', definicion: 'Fórmula que da la probabilidad de que un cliente de M/M/s tenga que esperar, bajo condiciones estables.' },
+  { termino: 'Coeficiente de variación', definicion: 'Medida de variabilidad relativa: desviación estándar del tiempo de servicio dividida por su media.' },
+];
+
+export const RECORRIDO = [
+  { titulo: '¿Qué es una cola?', texto: 'Aparece cuando llegan estudiantes a pedir un servicio y tienen que esperar, porque no hay quién los atienda de inmediato.' },
+  { titulo: 'Llegadas al azar', texto: 'Llegan en momentos impredecibles: a veces juntos, a veces separados. La tasa de llegada dice cuántos llegan en promedio por hora.', zona: 'llegadas' },
+  { titulo: 'La fila y su orden', texto: 'Hay una sola fila y se respeta el orden de llegada (FIFO): el primero en llegar es el primero en pasar.', zona: 'cola' },
+  { titulo: 'El servicio', texto: 'Cada servidor atiende a uno a la vez. Cuánto tarda puede ser fijo o variable: eso es lo que distingue a los modelos.', zona: 'servicio' },
+  { titulo: 'Salida y medidas', texto: 'Al terminar, el estudiante sale. Medimos cuánto esperó en la fila y cuánto tiempo estuvo en total.', zona: 'salida' },
+  { titulo: 'Ocupación ρ', texto: 'Compara lo que llega con lo que se puede atender. Por debajo de 1 hay equilibrio; en 1 o más no lo hay, y con más de 1 la fila crece sin parar.' },
+  { titulo: 'M/M/1: la cafetería', texto: 'Llegadas al azar, un cajero y tiempos de servicio exponenciales: muchos pagos cortos y algunos muy largos.', modelo: 'mm1' },
+  { titulo: 'M/M/s: Registro y Control', texto: 'Una sola fila alimenta varias ventanillas iguales, con servicio exponencial. Con más ventanillas baja la espera.', modelo: 'mms' },
+  { titulo: 'M/D/1: carnetización', texto: 'Una máquina que tarda siempre lo mismo. Sin azar en el servicio, la fila media es la mitad que en M/M/1 con la misma ocupación.', modelo: 'md1' },
+  { titulo: 'M/G/1: Bienestar Universitario', texto: 'Cada consulta dura distinto. La espera media depende de la duración media y de cuánto varía, no de la forma exacta.', modelo: 'mg1' },
+  { titulo: 'Compara los cuatro', texto: 'Los mismos estudiantes llegan a los cuatro lugares. Mira cómo cambia la fila según los servidores y la variabilidad.', comparar: true },
+];

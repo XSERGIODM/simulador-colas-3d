@@ -1,0 +1,190 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   Manual y arquitectura del Simulador 3D de colas · hoja de estilo de impresión
+   Universidad de la Amazonia
+
+   Misma identidad que la interfaz: verde institucional #0B750E, tinta #222222, rojo solo
+   para el colapso, tipografía Lato (autorizada por el Manual de Imagen e Identidad
+   Institucional, versión 2) y las casillas negras del tablero.
+   Tamaño carta. Las fuentes las inserta `generar.py` (regla @font-face con rutas locales).
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --verde:#0B750E; --verde-hondo:#075409; --rojo:#E81312;
+  --tinta:#222222; --tinta-2:#4b594e; --regla:#d5dcd2; --placa-2:#f0f5ee;
+  --casilla:#0a1d0c; --tiza-2:#d3ebd4; --filete:rgba(255,255,255,.3);
+  --fuente:'Lato',Arial,Helvetica,sans-serif;
+  --mono:Consolas,'Cascadia Mono','Courier New',monospace;
+}
+
+/* ── Páginas ──────────────────────────────────────────────────────────────── */
+
+@page {
+  size:215.9mm 279.4mm;
+  margin:29mm 19mm 21mm 19mm;
+  @top-left {
+    content:"SIMULADOR 3D DE COLAS";
+    font:900 7.4pt var(--fuente);letter-spacing:.14em;color:#0B750E;
+    padding:0 0 2.6mm 10.5mm;margin-bottom:7mm;vertical-align:bottom;border-bottom:.9pt solid #0B750E;
+  }
+  @top-center {content:"";margin-bottom:7mm;border-bottom:.9pt solid #0B750E}
+  @top-right {
+    content:"Manual y arquitectura";
+    font:700 7.6pt var(--fuente);color:#4b594e;
+    padding:0 0 2.6mm 0;margin-bottom:7mm;vertical-align:bottom;border-bottom:.9pt solid #0B750E;
+  }
+  @bottom-left {
+    content:"Universidad de la Amazonia · Modelos Probabilísticos y Simulación · 2026-2";
+    font:400 7.2pt var(--fuente);color:#4b594e;vertical-align:top;padding-top:4mm;
+  }
+  @bottom-right {
+    content:counter(page) " / " counter(pages);
+    font:900 8pt var(--fuente);color:#222222;vertical-align:top;padding-top:4mm;
+  }
+}
+/* Portada y separadores de parte: a sangre, sin membrete ni pie. */
+@page lamina {
+  size:215.9mm 279.4mm;margin:0;
+  @top-left {content:none;border:0}
+  @top-center {content:none;border:0}
+  @top-right {content:none;border:0}
+  @bottom-left {content:none}
+  @bottom-right {content:none}
+}
+
+* {box-sizing:border-box}
+html {font:9.6pt/1.52 var(--fuente);color:var(--tinta);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body {margin:0}
+
+/* ── Casillas del tablero ─────────────────────────────────────────────────── */
+
+.casillas {display:inline-flex;gap:.35mm;font-variant-numeric:tabular-nums;white-space:pre;vertical-align:middle}
+.c {
+  position:relative;isolation:isolate;display:inline-block;min-width:.92em;padding:.24em .1em .2em;
+  background:var(--casilla);color:#ffffff;border-radius:.5mm;text-align:center;line-height:1;font-weight:900;
+}
+.c::after {content:"";position:absolute;z-index:-1;left:0;right:0;top:calc(50% - .15mm);height:.3mm;background:rgba(255,255,255,.2)}
+
+/* ── Láminas a sangre: portada y partes ───────────────────────────────────── */
+
+.lamina {
+  page:lamina;position:relative;width:215.9mm;height:279.4mm;overflow:hidden;
+  background:var(--verde);color:#ffffff;break-after:page;
+}
+.lamina .borde {position:absolute;inset:7mm;border:.5pt solid var(--filete);border-radius:2.4mm}
+.placa-logo {display:block;background:#ffffff;border-radius:2.6mm;padding:1.6mm;object-fit:contain}
+
+.portada .cabeza {position:absolute;left:19mm;right:19mm;top:19mm;display:flex;align-items:center;gap:5mm}
+.portada .placa-logo {width:22mm;height:22mm}
+.portada .institucion {font:900 10pt/1.25 var(--fuente);letter-spacing:.13em;text-transform:uppercase}
+.portada .institucion small {display:block;font:700 8.4pt/1.3 var(--fuente);letter-spacing:.1em;color:var(--tiza-2)}
+.portada h1 {
+  position:absolute;left:19mm;right:19mm;top:53mm;margin:0;
+  font:900 57pt/.93 var(--fuente);letter-spacing:-.015em;text-transform:uppercase;
+}
+.portada .subtitulo {
+  position:absolute;left:19mm;right:19mm;top:98mm;margin:0;
+  font:900 15pt/1.2 var(--fuente);letter-spacing:.09em;text-transform:uppercase;color:var(--tiza-2);
+}
+.portada .rutas {position:absolute;left:19mm;right:19mm;top:112mm;display:flex;gap:3.2mm;font-size:11.5pt}
+.portada .captura {
+  position:absolute;left:19mm;right:19mm;top:127mm;margin:0;padding:1.8mm;background:#ffffff;border-radius:2.6mm;
+}
+.portada .captura img {display:block;width:100%;border-radius:1.4mm}
+.portada .creditos {position:absolute;left:19mm;right:19mm;bottom:17mm;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:10mm;border-top:.5pt solid var(--filete)}
+.portada .creditos div {display:grid;grid-template-columns:22mm 1fr;gap:3mm;align-items:baseline;padding:1.9mm 0;border-bottom:.5pt solid var(--filete)}
+.portada .creditos dt {font:900 6.6pt/1.2 var(--fuente);letter-spacing:.13em;text-transform:uppercase;color:var(--tiza-2)}
+.portada .creditos dd {margin:0;font:900 8.6pt/1.3 var(--fuente);letter-spacing:.03em}
+
+.parte .numero {position:absolute;left:19mm;top:58mm;display:flex;align-items:center;gap:3.5mm;font:900 13pt/1 var(--fuente);letter-spacing:.14em;text-transform:uppercase}
+.parte .numero .casillas {font-size:17pt;letter-spacing:0}
+.parte h1 {position:absolute;left:19mm;right:19mm;top:74mm;margin:0;font:900 50pt/.94 var(--fuente);letter-spacing:-.012em;text-transform:uppercase}
+.parte .entrada {position:absolute;left:19mm;width:128mm;top:128mm;margin:0;font:400 12pt/1.5 var(--fuente)}
+.parte ol {
+  position:absolute;left:19mm;right:19mm;bottom:19mm;margin:0;padding:0;list-style:none;
+  column-count:2;column-gap:10mm;border-top:.5pt solid var(--filete);
+}
+.parte li {display:flex;align-items:baseline;gap:3mm;padding:1.8mm 0;border-bottom:.5pt solid var(--filete);break-inside:avoid;font:900 8.6pt/1.3 var(--fuente);letter-spacing:.04em;text-transform:uppercase}
+.parte li b {min-width:5.5mm;color:var(--tiza-2);font-variant-numeric:tabular-nums}
+
+/* ── Contenido ────────────────────────────────────────────────────────────── */
+
+.indice {break-after:page}
+.indice h1 {margin:0 0 4.5mm;font:900 26pt/1 var(--fuente);text-transform:uppercase;letter-spacing:-.005em}
+.indice .nota {margin:0 0 4mm;max-width:150mm;font-size:9pt;color:var(--tinta-2)}
+.indice h2 {
+  display:flex;align-items:center;gap:3mm;margin:5.2mm 0 .6mm;padding:0 0 1.7mm;border-bottom:1.1pt solid var(--verde);
+  font:900 10.5pt/1.2 var(--fuente);letter-spacing:.07em;text-transform:uppercase;color:var(--verde);
+}
+.indice h2 .casillas {font-size:9.5pt;letter-spacing:0}
+.indice h2 .pagina {margin-left:auto;color:var(--tinta)}
+.indice ol {margin:0;padding:0;list-style:none}
+.indice li {border-bottom:.5pt solid var(--regla)}
+.indice a {display:flex;align-items:baseline;gap:3mm;padding:1.02mm 0;font-size:9.2pt;color:var(--tinta);text-decoration:none}
+.indice a b {min-width:6mm;font-weight:900;color:var(--verde);font-variant-numeric:tabular-nums}
+.indice a span {flex:1}
+.indice .pagina {font-weight:900;font-variant-numeric:tabular-nums;min-width:8mm;text-align:right}
+
+/* ── Texto corrido ────────────────────────────────────────────────────────── */
+
+.cuerpo h2 {
+  display:flex;align-items:center;gap:3.2mm;margin:9.5mm 0 3.6mm;padding:0 0 2.4mm;border-bottom:1.1pt solid var(--verde);
+  font:900 15.5pt/1.12 var(--fuente);letter-spacing:.012em;text-transform:uppercase;break-after:avoid;
+}
+.cuerpo h2:first-child {margin-top:0}
+.cuerpo h2 .casillas {font-size:14pt;flex-shrink:0}
+.cuerpo h2 code {font-size:.82em;text-transform:none}
+.cuerpo h3 {margin:6.2mm 0 2mm;font:900 11.6pt/1.25 var(--fuente);color:var(--verde);break-after:avoid}
+.cuerpo h3 code {font-size:.88em;color:var(--verde)}
+.cuerpo p {margin:0 0 2.7mm;orphans:3;widows:3}
+.cuerpo strong {font-weight:700}
+.g {text-transform:none}
+sup {font-size:.68em;line-height:0;vertical-align:.5em}
+.cuerpo a {color:var(--verde);text-decoration:none;font-weight:700;overflow-wrap:anywhere}
+.cuerpo ul,.cuerpo ol {margin:0 0 3mm;padding-left:5.2mm}
+.cuerpo li {margin:0 0 1.1mm;padding-left:.6mm}
+.cuerpo li::marker {color:var(--verde);font-weight:900}
+.cuerpo li>p {margin:0 0 1mm}
+
+code {font:8.3pt/1.3 var(--mono);background:var(--placa-2);padding:.25mm 1mm;border-radius:.9mm;overflow-wrap:anywhere}
+pre {
+  margin:2.4mm 0 4.2mm;padding:2.8mm 3.4mm;background:var(--placa-2);border-radius:1.6mm;
+  font:8pt/1.48 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;break-inside:avoid;
+}
+pre code {font:inherit;background:none;padding:0;border-radius:0}
+
+table {width:100%;margin:2.6mm 0 4.6mm;border-collapse:collapse;font-size:8.5pt;line-height:1.42}
+thead {display:table-header-group}
+th {
+  padding:1.9mm 2.3mm;background:var(--verde);color:#ffffff;text-align:left;vertical-align:bottom;
+  font:900 7pt/1.25 var(--fuente);letter-spacing:.08em;text-transform:uppercase;
+}
+th:first-child {border-radius:1.2mm 0 0 0}
+th:last-child {border-radius:0 1.2mm 0 0}
+td {padding:1.7mm 2.3mm;border-bottom:.5pt solid var(--regla);vertical-align:top}
+td:first-child {font-weight:700}
+tr {break-inside:avoid}
+td code,th code {font-size:7.7pt}
+th code {background:rgba(255,255,255,.18);color:#ffffff}
+
+figure {margin:3.6mm 0 5mm;break-inside:avoid}
+figure img {display:block;width:100%;border:.6pt solid var(--regla);border-radius:1.8mm}
+figcaption {margin-top:1.5mm;font:900 6.9pt/1.3 var(--fuente);letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-2)}
+figure.movil {float:right;width:54mm;margin:.5mm 0 3mm 6mm}
+figure.diagrama {padding:3mm 3mm 2.2mm;border:.6pt solid var(--regla);border-radius:1.8mm}
+figure.diagrama svg {display:block;width:100%;height:auto}
+figure.diagrama figcaption {margin-top:2mm;font:400 8pt/1.4 var(--fuente);letter-spacing:0;text-transform:none}
+
+/* Diagramas (SVG en línea) */
+.d-caja {fill:#ffffff;stroke:#222222;stroke-width:1.4}
+.d-nucleo {fill:#f0f5ee;stroke:#0B750E;stroke-width:1.6}
+.d-app {fill:#0B750E;stroke:#0B750E}
+.d-titulo {font:900 17px var(--fuente);fill:#222222}
+.d-sub {font:400 13.5px var(--fuente);fill:#4b594e}
+.d-claro {fill:#ffffff}
+.d-claro-2 {fill:#d3ebd4}
+.d-rotulo {font:900 12.5px var(--fuente);letter-spacing:.09em;fill:#0B750E;text-transform:uppercase}
+.d-flecha {fill:none;stroke:#222222;stroke-width:1.5}
+.d-flecha.vuelta {stroke-dasharray:6 4}
+.d-etiqueta {font:700 13px var(--fuente);fill:#222222;paint-order:stroke;stroke:#ffffff;stroke-width:5px;stroke-linejoin:round}
+.d-vida {stroke:#a9b6ab;stroke-width:1.2;stroke-dasharray:3 5}
+.d-nota {fill:#f0f5ee;stroke:#0B750E;stroke-width:1.2}
